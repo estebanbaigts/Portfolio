@@ -1,0 +1,59 @@
+import { describe, expect, it } from 'vitest';
+import { EXPERIMENTS, PRODUCTS } from './projects';
+import { ABOUT, CONTACT, EXPERTISE, WEBDESIGN } from './site';
+
+type Found = { path: string; fr: unknown; en: unknown };
+
+/** Every { fr, en } pair in a content tree. */
+function localized(node: unknown, path = '', out: Found[] = []): Found[] {
+  if (Array.isArray(node)) node.forEach((v, i) => localized(v, `${path}[${i}]`, out));
+  else if (node && typeof node === 'object') {
+    const keys = Object.keys(node);
+    if (keys.length === 2 && keys.includes('fr') && keys.includes('en')) {
+      const { fr, en } = node as { fr: unknown; en: unknown };
+      out.push({ path, fr, en });
+    } else for (const [k, v] of Object.entries(node)) localized(v, `${path}.${k}`, out);
+  }
+  return out;
+}
+
+const tree = { EXPERIMENTS, PRODUCTS, ABOUT, WEBDESIGN, EXPERTISE };
+
+describe('content', () => {
+  it('is written in both languages everywhere', () => {
+    const pairs = localized(tree);
+    expect(pairs.length).toBeGreaterThan(100);
+    for (const { path, fr, en } of pairs) {
+      if (Array.isArray(fr)) {
+        expect(Array.isArray(en), path).toBe(true);
+        expect((en as unknown[]).length, path).toBe(fr.length);
+        for (const s of [...fr, ...(en as unknown[])]) expect(String(s).trim(), path).not.toBe('');
+      } else {
+        expect(typeof fr, path).toBe('string');
+        expect(String(fr).trim(), path).not.toBe('');
+        expect(String(en).trim(), path).not.toBe('');
+      }
+    }
+  });
+
+  it('never uses the wording Poterne rules out', () => {
+    const text = JSON.stringify(PRODUCTS.find((p) => p.id === 'poterne')).toLowerCase();
+    for (const word of ['anonyme', 'anonymous', 'rgpd', 'gdpr', 'rien ne peut fuiter', 'sécurisé', 'secure', 'audité', 'audited']) {
+      expect(text).not.toContain(word);
+    }
+  });
+
+  it('links every project to its repository', () => {
+    for (const p of [...EXPERIMENTS, ...PRODUCTS]) expect(p.repo).toMatch(/^https:\/\/github\.com\/estebanbaigts\//);
+  });
+
+  it('only lists technologies used by at least one project', () => {
+    for (const group of EXPERTISE) for (const item of group.items) expect(item.projects.length, item.name).toBeGreaterThan(0);
+  });
+
+  it('does not make up contact details', () => {
+    expect(CONTACT.github).toBe('https://github.com/estebanbaigts');
+    expect(CONTACT.linkedin).toBe('');
+    expect(CONTACT.email).toBe('');
+  });
+});
