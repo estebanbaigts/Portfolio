@@ -1,4 +1,4 @@
-# Esteban Baigts — A World Above
+# Esteban Baigts: A World Above
 
 [Français](#français) · [English](#english)
 
