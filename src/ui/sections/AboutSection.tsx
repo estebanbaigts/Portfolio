@@ -1,0 +1,39 @@
+import { ABOUT } from '../../content/site';
+import { useT } from '../../i18n';
+import { ChapterMark } from '../parts/ChapterMark';
+
+/** 02 — Who. A calm sky, a floating architecture, the profile and its fields. */
+export function AboutSection() {
+  const t = useT();
+  return (
+    <section className="chapter chapter--about" data-chapter="about" aria-labelledby="about-title">
+      <div className="about__intro" data-station="about">
+        <ChapterMark index="02" label={{ fr: 'À propos', en: 'About' }} />
+        <h2 id="about-title" className="about__name" data-reveal>
+          Esteban Baigts<span aria-hidden>.</span>
+        </h2>
+        <p className="about__lead" data-reveal>
+          {t(ABOUT.lead)}
+        </p>
+        <p className="about__body" data-reveal>
+          {t(ABOUT.body)}
+        </p>
+      </div>
+
+      <div className="about__domains" data-station="about-domains">
+        <h3 className="eyebrow" data-reveal>
+          {t({ fr: 'Domaines', en: 'Fields' })}
+        </h3>
+        <ol className="domains">
+          {ABOUT.domains.map((d, i) => (
+            <li key={d.name} className="domain" data-reveal style={{ ['--i' as string]: i }}>
+              <span className="domain__index">{String(i + 1).padStart(2, '0')}</span>
+              <span className="domain__name">{d.name}</span>
+              <span className="domain__note">{t(d.note)}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}

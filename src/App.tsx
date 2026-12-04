@@ -5,7 +5,15 @@ import { playOpening } from './scroll/opening';
 import { startSmoothScroll } from './scroll/smoothScroll';
 import { Chrome } from './ui/Chrome';
 import { Loader } from './ui/Loader';
+import { Lightbox } from './ui/parts/Lightbox';
+import { ProgressRail } from './ui/ProgressRail';
+import { AboutSection } from './ui/sections/AboutSection';
+import { ContactSection } from './ui/sections/ContactSection';
+import { ExperimentsSection } from './ui/sections/ExperimentsSection';
+import { ExpertiseSection } from './ui/sections/ExpertiseSection';
 import { IntroSection } from './ui/sections/IntroSection';
+import { ProductsSection } from './ui/sections/ProductsSection';
+import { WebDesignSection } from './ui/sections/WebDesignSection';
 
 export function App() {
   const { webgl, quality, reducedMotion, phase, locale, markLoaded, setPhase } = useApp();
@@ -14,6 +22,12 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
+
+  // About and contact fly over pale skies: fixed controls switch to ink.
+  const chapter = useApp((s) => s.chapter);
+  useEffect(() => {
+    document.documentElement.dataset.tone = (chapter === 1 || chapter === 6) && webgl ? 'dark' : 'light';
+  }, [chapter, webgl]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('no-webgl', !webgl);
@@ -49,10 +63,17 @@ export function App() {
       {Scene && <Scene />}
       <Loader />
       <Chrome />
+      <ProgressRail />
       <main id="content">
         <IntroSection />
-        <section className="chapter" data-chapter="about" style={{ height: '200vh' }} />
+        <AboutSection />
+        <ExperimentsSection />
+        <ProductsSection />
+        <WebDesignSection />
+        <ExpertiseSection />
+        <ContactSection />
       </main>
+      <Lightbox />
       <ScrollSceneManager />
     </>
   );
