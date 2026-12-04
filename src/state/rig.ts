@@ -9,6 +9,8 @@ export const rig = {
   look: { x: 0, y: 0.5, z: 0 },
   fov: 38,
   roll: 0,
+  /** Sideways shift of camera and target together, so text and object share the screen (wide screens). */
+  frame: 0,
 
   /** Fractional index in ATMOSPHERES. */
   atmosphere: 1,

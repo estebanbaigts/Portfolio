@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { PerspectiveCamera, Vector3 } from 'three';
-import { damp } from '../lib/math';
+import { damp, smoothstep } from '../lib/math';
 import { rig } from '../state/rig';
 
 /** How far back the opening sequence starts, inside the cloud bank. */
@@ -22,13 +22,15 @@ export function CameraController({ parallax = 1 }: { parallax?: number }) {
   );
 
   useFrame((_, rawDelta) => {
-    const dt = Math.min(rawDelta, 0.05);
+    const dt = Math.min(rawDelta, 0.1);
     const aspect = size.width / size.height;
     const pullBack = aspect < 1.35 ? Math.pow(1.35 / aspect, 0.85) : 1;
     const opening = 1 - rig.intro;
 
-    v.lookTarget.set(rig.look.x, rig.look.y, rig.look.z);
-    v.target.set(rig.cam.x, rig.cam.y, rig.cam.z).sub(v.lookTarget).multiplyScalar(pullBack).add(v.lookTarget);
+    // On narrow screens the text flows over the scene, so objects stay centred.
+    const frame = rig.frame * smoothstep(0.95, 1.3, aspect);
+    v.lookTarget.set(rig.look.x + frame, rig.look.y, rig.look.z);
+    v.target.set(rig.cam.x + frame, rig.cam.y, rig.cam.z).sub(v.lookTarget).multiplyScalar(pullBack).add(v.lookTarget);
     v.target.x += rig.pointer.x * 0.7 * parallax;
     v.target.y += rig.pointer.y * 0.4 * parallax - opening * 1.2;
     v.target.z += opening * OPENING_DEPTH;

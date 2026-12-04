@@ -6,7 +6,7 @@ import { useApp } from '../state/store';
 import { CHAPTERS } from './chapters';
 
 /** The scroll-driven part of the rig, restored before every rebuild. */
-const SCROLLED_KEYS = ['cam', 'look', 'fov', 'roll', 'atmosphere', 'title', 'sea', 'focus'] as const;
+const SCROLLED_KEYS = ['cam', 'look', 'fov', 'roll', 'frame', 'atmosphere', 'title', 'sea', 'focus'] as const;
 type ScrolledState = Pick<typeof rig, (typeof SCROLLED_KEYS)[number]>;
 
 const snapshot = structuredClone(Object.fromEntries(SCROLLED_KEYS.map((k) => [k, rig[k]]))) as ScrolledState;
@@ -81,7 +81,22 @@ export function ScrollSceneManager() {
     };
     window.addEventListener('resize', onResize);
 
+    // Fonts, images or a language switch change the page height: the
+    // chapters move, so the master timeline is rebuilt at the new offsets.
+    let height = document.body.scrollHeight;
+    const observer = new ResizeObserver(() => {
+      if (Math.abs(document.body.scrollHeight - height) < 2) return;
+      height = document.body.scrollHeight;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        build();
+        ScrollTrigger.refresh();
+      }, 150);
+    });
+    observer.observe(document.body);
+
     return () => {
+      observer.disconnect();
       window.removeEventListener('resize', onResize);
       window.clearTimeout(timer);
       ctx?.revert();
