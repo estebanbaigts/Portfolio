@@ -52,7 +52,6 @@ export const WEBDESIGN = {
     { media: plate('series-03', 'Série, tirage 03', 'Series, print 03', 1.6), caption: { fr: 'Tirage 03', en: 'Print 03' }, size: 'tall' },
     { media: plate('series-07', 'Série, tirage 07', 'Series, print 07', 1.6), caption: { fr: 'Tirage 07', en: 'Print 07' }, size: 'small' },
     { media: plate('contact-sheet', 'La planche contact et sa vague au survol', 'The contact sheet and its hover wave', 1.6), caption: { fr: 'Planche contact', en: 'Contact sheet' }, size: 'wide' },
-    { media: plate('viewer', 'La visionneuse et sa transition en tuiles', 'The viewer and its tile transition', 1.6), caption: { fr: 'Visionneuse', en: 'Viewer' }, size: 'medium' },
     { media: plate('series-11', 'Série, tirage 11', 'Series, print 11', 1.6), caption: { fr: 'Tirage 11', en: 'Print 11' }, size: 'small' },
     { media: plate('mobile', 'La version mobile', 'The mobile version', 900 / 1532), caption: { fr: 'Mobile', en: 'Mobile' }, size: 'portrait' },
     { media: plate('contact', 'La page contact', 'The contact page', 1.6), caption: { fr: 'Contact', en: 'Contact' }, size: 'medium' },
