@@ -6,7 +6,7 @@
 
 ## Français
 
-Portfolio d'Esteban Baigts, creative developer. Une expérience 3D pilotée par
+Mon portfolio. Une expérience 3D pilotée par
 le scroll, sans barre de navigation : le nom en lettres bulles dans le ciel,
 puis un monde suspendu par projet, jusqu'à une mer de nuages.
 
@@ -14,7 +14,7 @@ puis un monde suspendu par projet, jusqu'à une mer de nuages.
 
 1. **Le nom** — ESTEBAN BAIGTS en lettres 3D gonflées ; la caméra passe entre les deux lignes.
 2. **À propos** — profil et domaines, dans une architecture flottante.
-3. **Expérimentations** — Summit, Automata, Void, Orbital, Nexus.
+3. **Expérimentations** — Summit, Automata, Void.
 4. **Produits** — Yumi, Luxmeter, Poterne : problème, concept, fonctionnalités, architecture.
 5. **Web design** — Ilan Varo, présenté comme une exposition.
 6. **Expertise** — uniquement les technologies que le code des projets utilise.
