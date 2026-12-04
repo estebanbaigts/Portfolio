@@ -9,6 +9,8 @@ import { CloudEnvironment } from './CloudEnvironment';
 import { CloudTypography } from './CloudTypography';
 import { InteractionManager } from './InteractionManager';
 import { LightingSystem } from './LightingSystem';
+import { ProjectShowcase } from './ProjectShowcase';
+import { SeaOfClouds } from './SeaOfClouds';
 import { getAssets } from './assets';
 import { sharedUniforms } from './uniforms';
 
@@ -62,6 +64,8 @@ export function Experience() {
       <InteractionManager enabled={!reducedMotion} />
       <CloudEnvironment quality={quality} />
       <CloudTypography quality={quality} />
+      <ProjectShowcase />
+      <SeaOfClouds quality={quality} />
       <WarmUp />
     </Canvas>
   );
