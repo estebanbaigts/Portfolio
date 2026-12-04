@@ -1,0 +1,198 @@
+/* ---------------------------------------------------------------------------
+   Chapters: every section is tall, with a sticky stage the scroll plays over.
+   --------------------------------------------------------------------------- */
+
+.chapter {
+  position: relative;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: calc(100 * var(--vh));
+  overflow: hidden;
+}
+
+/* 01 — Intro ------------------------------------------------------------- */
+
+.chapter--intro {
+  height: calc(280 * var(--vh));
+}
+
+/* A low veil keeps the signature readable over the clouds. */
+.chapter--intro .stage::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 30%;
+  background: linear-gradient(0deg, rgba(11, 29, 63, 0.28), transparent);
+  pointer-events: none;
+}
+
+/* The heading is drawn in 3D; it stays readable for assistive tech. */
+.intro__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  margin: 0;
+}
+
+/* Annotations pinned to the 3D letters: the element sits at the projected
+   anchor, its content is offset so the anchor lands on a chosen corner. */
+.anchor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  margin: 0;
+  will-change: transform;
+  text-shadow: 0 1px 16px rgba(11, 29, 63, 0.3);
+}
+
+.anchor__body,
+.anchor__body > * {
+  display: block;
+}
+
+.anchor--role,
+.anchor--artist {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.anchor--role .anchor__body {
+  transform: translate(0, -100%);
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.anchor--artist .anchor__body {
+  transform: translate(-100%, -100%);
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  text-align: right;
+}
+
+.anchor__index {
+  opacity: 0.6;
+}
+
+.anchor--statement .anchor__body {
+  transform: translate(-100%, -50%);
+  text-align: right;
+  font-family: var(--f-display);
+  font-size: clamp(18px, 1.9vw, 30px);
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.anchor--statement em {
+  font-style: italic;
+}
+
+.anchor--scroll .anchor__body {
+  transform: translate(-50%, 0);
+}
+
+.scroll-badge {
+  position: relative;
+  width: clamp(86px, 7.5vw, 116px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.scroll-badge svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: spin 18s linear infinite;
+}
+
+.scroll-badge text {
+  fill: #fff;
+  font-family: var(--f-mono);
+  font-size: 9.2px;
+  letter-spacing: 0.24em;
+}
+
+.scroll-badge__arrow {
+  font-family: var(--f-mono);
+  font-size: 16px;
+  animation: nudge 2.4s var(--ease-in-out) infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateY(-3px); }
+  50% { transform: translateY(4px); }
+}
+
+@media (max-width: 720px) {
+  .anchor--statement .anchor__body {
+    font-size: 16px;
+    white-space: normal;
+    max-width: 34vw;
+  }
+}
+
+/* Without WebGL there is no projection: the notes settle under the name. */
+.no-webgl .anchor {
+  position: relative;
+  transform: none !important;
+}
+
+.no-webgl .intro__notes {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 12vh;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.no-webgl .anchor__body {
+  transform: none;
+}
+
+.no-webgl .anchor--scroll {
+  position: absolute;
+  left: 50%;
+  top: auto;
+  bottom: 4vh;
+}
+
+/* Without WebGL the name is set in type over the CSS sky. */
+.no-webgl .intro__title {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  clip: auto;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-family: var(--f-bubble);
+  font-weight: 400;
+  font-size: clamp(48px, 11vw, 180px);
+  line-height: 0.95;
+  color: #fff;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.7), 0 12px 40px rgba(31, 95, 204, 0.35);
+}
+
+.no-webgl .intro__title span {
+  display: block;
+}

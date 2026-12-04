@@ -1,0 +1,230 @@
+/* ---------------------------------------------------------------------------
+   A World Above — design tokens and base
+   --------------------------------------------------------------------------- */
+
+:root {
+  --night: #06122b;
+  --navy: #0b1d3f;
+  --sky: #2f6fd6;
+  --mist: #dbe8f6;
+  --cloud: #ffffff;
+  --ink: #0b1830;
+
+  --f-display: 'Instrument Serif', 'Times New Roman', serif;
+  --f-sans: 'Inter Tight Variable', 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --f-bubble: 'Human Rarity', 'Modak', var(--f-sans);
+
+  --vh: 1vh;
+  --gutter: clamp(20px, 4vw, 64px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.18, 1);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Fallback sky for the first paint and for devices without WebGL. */
+  background: linear-gradient(180deg, #1f5fcc 0%, #9cc6f2 100%) fixed;
+}
+
+html.is-locked,
+html.is-locked body {
+  overflow: hidden;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  margin: 0;
+  color: var(--cloud);
+  font-family: var(--f-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The canvas sits behind everything; the document scrolls over it. */
+.webgl {
+  position: fixed !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 0;
+  pointer-events: none;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Small caps label used across the chapters. */
+.label {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------------------
+   Loader
+   --------------------------------------------------------------------------- */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 18px;
+  background: radial-gradient(120% 90% at 50% 110%, #0d2550 0%, #030a1c 70%);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.loader__name {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: clamp(22px, 2.6vw, 34px);
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+.loader__count {
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  font-variant-numeric: tabular-nums;
+}
+
+.loader__label {
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+/* ---------------------------------------------------------------------------
+   Chrome: signature mark + language switch (deliberately not a navbar)
+   --------------------------------------------------------------------------- */
+
+.chrome {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 22px var(--gutter);
+  pointer-events: none;
+  text-shadow: 0 1px 14px rgba(11, 29, 63, 0.35);
+  transition: color 0.6s;
+}
+
+html[data-tone='dark'] .chrome {
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.chrome > * {
+  pointer-events: auto;
+}
+
+.chrome__lang {
+  display: flex;
+  gap: 8px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+
+.chrome__lang button {
+  opacity: 0.45;
+  transition: opacity 0.3s;
+}
+
+.chrome__lang button[aria-pressed='true'],
+.chrome__lang button:hover {
+  opacity: 1;
+}
+
+[data-opening='chrome'],
+[data-opening='hint'],
+[data-opening='signature'] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
