@@ -268,7 +268,8 @@ float sceneDistance(vec3 p) {
 float coverage(vec3 p) {
   float h = clamp(profileHeight(p), 0.0, 1.0);
   float profile = smoothstep(0.0, 0.28, h) * smoothstep(1.0, 0.5, h);
-  vec3 edge = min(p - uBoxMin, uBoxMax - p);
+  // Fade at the sides only: along its axis the layer is shaped by the profile.
+  vec3 edge = min(p - uBoxMin, uBoxMax - p) + abs(uAxis) * 1e4;
   float fade = smoothstep(0.0, uEdgeFade, min(edge.x, min(edge.y, edge.z)));
   float shape = texture(uNoise, p * uShapeScale + uWind * uTime * 0.6).r;
   return clamp(remap(shape * profile * fade, 1.0 - uCoverage, 1.0, 0.0, 1.0), 0.0, 1.0);
