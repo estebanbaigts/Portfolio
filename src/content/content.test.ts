@@ -47,13 +47,18 @@ describe('content', () => {
     for (const p of [...EXPERIMENTS, ...PRODUCTS]) expect(p.repo).toMatch(/^https:\/\/github\.com\/estebanbaigts\//);
   });
 
-  it('only lists technologies used by at least one project', () => {
+  it('backs every technology with a project or a job', () => {
     for (const group of EXPERTISE) for (const item of group.items) expect(item.projects.length, item.name).toBeGreaterThan(0);
   });
 
-  it('does not make up contact details', () => {
+  it('only uses the contact details from the CV', () => {
     expect(CONTACT.github).toBe('https://github.com/estebanbaigts');
-    expect(CONTACT.linkedin).toBe('');
-    expect(CONTACT.email).toBe('');
+    expect(CONTACT.linkedin).toBe('https://www.linkedin.com/in/esteban-baigts-elixyre');
+    expect(CONTACT.email).toBe('esteban12baigts@gmail.com');
+  });
+
+  it('has no long dashes in visible text', () => {
+    const text = JSON.stringify({ EXPERIMENTS, PRODUCTS, ABOUT, WEBDESIGN, EXPERTISE });
+    expect(text).not.toMatch(/[—–]/);
   });
 });

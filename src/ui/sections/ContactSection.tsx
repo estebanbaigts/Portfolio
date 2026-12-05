@@ -26,7 +26,7 @@ export function ContactSection() {
         <div className="contact__sign" data-reveal>
           <p className="contact__name">
             Esteban Baigts
-            <span>Creative Developer.</span>
+            <span>{t({ fr: 'Ingénieur IA & web designer.', en: 'AI engineer & web designer.' })}</span>
           </p>
           <ul className="contact__links">
             {links.map((l) => (
@@ -48,7 +48,7 @@ export function ContactSection() {
       </div>
       <footer className="colophon">
         <p>
-          © 2026 Esteban Baigts — {t({ fr: 'Conçu et développé à la main', en: 'Designed and built by hand' })} · React, Three.js, GLSL, GSAP.
+          © 2026 Esteban Baigts · {t({ fr: 'Conçu et développé à la main', en: 'Designed and built by hand' })} · React, Three.js, GLSL, GSAP.
         </p>
         <p>
           <a href="https://github.com/estebanbaigts/estebanbaigts" target="_blank" rel="noreferrer">

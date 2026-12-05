@@ -27,12 +27,34 @@ export function AboutSection() {
         <ol className="domains">
           {ABOUT.domains.map((d, i) => (
             <li key={d.name} className="domain" data-reveal style={{ ['--i' as string]: i }}>
-              <span className="domain__index">{String(i + 1).padStart(2, '0')}</span>
               <span className="domain__name">{d.name}</span>
               <span className="domain__note">{t(d.note)}</span>
             </li>
           ))}
         </ol>
+      </div>
+
+      <div className="about__path" data-station="about-path">
+        <h3 className="eyebrow" data-reveal>
+          {t({ fr: 'Parcours', en: 'Experience' })}
+        </h3>
+        <ol className="path">
+          {ABOUT.experience.map((e) => (
+            <li key={e.place} className="path__item" data-reveal>
+              <p className="path__when">{t(e.when)}</p>
+              <div>
+                <h4 className="path__role">
+                  {e.place}
+                  <span>{t(e.role)}</span>
+                </h4>
+                <p className="path__text">{t(e.text)}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="path__school" data-reveal>
+          {t(ABOUT.education)}
+        </p>
       </div>
     </section>
   );

@@ -35,7 +35,7 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
  * One project, as a panel that floats beside its 3D scene. Experiments get a
  * short read; products also tell the problem, the concept and the build.
  */
-export function ProjectArticle({ project, index, side }: { project: Project | Product; index: string; side: 'left' | 'right' }) {
+export function ProjectArticle({ project, side }: { project: Project | Product; index?: string; side: 'left' | 'right' }) {
   const t = useT();
   const openLightbox = useLightbox((s) => s.open);
   const product = isProduct(project) ? project : null;
@@ -46,7 +46,6 @@ export function ProjectArticle({ project, index, side }: { project: Project | Pr
       <div className="project__panel">
         <header className="project__head" data-reveal>
           <p className="project__meta">
-            <span className="project__index">{index}</span>
             <span className={`status status--${project.status}`}>{t(STATUS_LABEL[project.status])}</span>
           </p>
           <h3 id={headingId} className="project__name">

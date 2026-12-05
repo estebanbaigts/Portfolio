@@ -19,18 +19,15 @@ export function ExpertiseSection() {
         </h2>
         <p className="chapter-intro" data-reveal>
           {t({
-            fr: 'Uniquement ce que le code des projets utilise vraiment. Chaque outil renvoie aux projets qui le prouvent.',
-            en: 'Only what the projects’ code really uses. Every tool points to the projects that prove it.',
+            fr: 'Ce que les projets et les missions utilisent vraiment. Chaque outil renvoie à l’endroit où il a servi.',
+            en: 'What the projects and the jobs really use. Every tool points to where it was used.',
           })}
         </p>
       </header>
 
       <ol className="strata" data-station="expertise-strata">
-        {EXPERTISE.map((g, i) => (
+        {EXPERTISE.map((g) => (
           <li key={g.title.en} className="stratum" data-reveal>
-            <p className="stratum__index" aria-hidden>
-              {String(i + 1).padStart(2, '0')}
-            </p>
             <div className="stratum__text">
               <h3>{t(g.title)}</h3>
               <p>{t(g.text)}</p>
@@ -39,7 +36,7 @@ export function ExpertiseSection() {
               {g.items.map((it) => (
                 <li key={it.name}>
                   <span className="tool">{it.name}</span>
-                  <span className="tool__proof">{it.projects.join(' · ')}</span>
+                  <span className="tool__proof">{it.projects.filter((p) => p !== 'CV').join(' · ')}</span>
                 </li>
               ))}
             </ul>

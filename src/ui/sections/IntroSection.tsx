@@ -21,14 +21,14 @@ export function IntroSection() {
           <p className="anchor anchor--role" ref={registerAnchor('role')}>
             <span className="anchor__body">
               <span data-opening="signature">
-              <span className="anchor__index">(01)</span> Creative Developer
+              {t({ fr: 'Ingénieur IA', en: 'AI Engineer' })}
               </span>
             </span>
           </p>
           <p className="anchor anchor--artist" ref={registerAnchor('artist')}>
             <span className="anchor__body">
               <span data-opening="signature">
-              Digital Artist <span className="anchor__index">(02)</span>
+              Web Designer
               </span>
             </span>
           </p>

@@ -43,7 +43,7 @@ export function WebDesignSection() {
               <img src={p.media.src} alt={t(p.media.alt)} loading="lazy" decoding="async" style={{ aspectRatio: String(p.media.ratio) }} />
             </button>
             <p className="plate__caption">
-              <span>Pl. {String(i + 1).padStart(2, '0')}</span> {t(p.caption)}
+              {t(p.caption)}
             </p>
           </li>
         ))}

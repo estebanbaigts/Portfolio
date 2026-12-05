@@ -16,7 +16,7 @@
 /* 01 — Intro ------------------------------------------------------------- */
 
 .chapter--intro {
-  height: calc(280 * var(--vh));
+  height: calc(210 * var(--vh));
 }
 
 /* A low veil keeps the signature readable over the clouds. */

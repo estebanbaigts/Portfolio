@@ -3,7 +3,7 @@ import { useT } from '../../i18n';
 import { ChapterMark } from '../parts/ChapterMark';
 import { ProjectArticle } from '../parts/ProjectArticle';
 
-/** 03 — Five WebGL experiments, each in its own world. */
+/** 03 — Four real-time experiments, each in its own world. */
 export function ExperimentsSection() {
   const t = useT();
   return (
@@ -17,8 +17,8 @@ export function ExperimentsSection() {
         </h2>
         <p className="chapter-intro" data-reveal>
           {t({
-            fr: 'Cinq expériences WebGL, chacune avec son propre monde. Toutes sont publiques, du premier shader au dernier commit.',
-            en: 'Five WebGL experiences, each with a world of its own. All of them are public, from the first shader to the last commit.',
+            fr: 'Quatre expériences en temps réel, chacune avec son propre monde. Toutes sont publiques, du premier shader au dernier commit.',
+            en: 'Four real-time experiences, each with a world of its own. All of them are public, from the first shader to the last commit.',
           })}
         </p>
       </header>
