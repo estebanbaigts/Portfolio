@@ -1,29 +1,46 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { DoubleSide, BufferAttribute, Color, ConeGeometry, MeshStandardMaterial, PlaneGeometry, type BufferGeometry, type Group } from 'three';
+import { BufferAttribute, BufferGeometry, Color, MeshStandardMaterial, type Group } from 'three';
 import { seeded, smoothstep } from '../../lib/math';
 
 const SIZE = 256;
 const WIDTH = 9;
-/** Vertical exaggeration of the 4 452 m of relief in the tile. */
-const RELIEF = 2.6;
-const SEGMENTS = 159;
+/** Vertical scale of the 4 452 m of relief in the tile (about 1.6× exaggerated). */
+const RELIEF = 2.4;
+const N = 220;
+
+/** Value noise for the rock under the island and the fine detail of the slopes. */
+function makeNoise(seed: number) {
+  const rand = seeded(seed);
+  const grid = new Float32Array(64 * 64).map(() => rand());
+  const at = (x: number, y: number) => grid[(((y % 64) + 64) % 64) * 64 + (((x % 64) + 64) % 64)];
+  const smooth = (t: number) => t * t * (3 - 2 * t);
+  const value = (x: number, y: number) => {
+    const x0 = Math.floor(x), y0 = Math.floor(y);
+    const fx = smooth(x - x0), fy = smooth(y - y0);
+    const a = at(x0, y0) * (1 - fx) + at(x0 + 1, y0) * fx;
+    const b = at(x0, y0 + 1) * (1 - fx) + at(x0 + 1, y0 + 1) * fx;
+    return a * (1 - fy) + b * fy;
+  };
+  return (x: number, y: number, octaves = 4) => {
+    let v = 0, amp = 0.5, f = 1;
+    for (let i = 0; i < octaves; i++) {
+      v += value(x * f, y * f) * amp;
+      f *= 2.03;
+      amp *= 0.5;
+    }
+    return v;
+  };
+}
 
 /**
  * Everest as a floating island: the real elevation tile exported from Summit
- * (AWS Terrain Tiles), cut into a disc, with snow on the heights and a rock
- * keel underneath.
+ * (AWS Terrain Tiles), cut into a disc. Snow settles where the slope is gentle
+ * enough to hold it, bare rock shows on the faces, and a torn block of rock
+ * hangs underneath.
  */
-function buildTerrain(heights: Uint16Array) {
-  const g = new PlaneGeometry(WIDTH, WIDTH, SEGMENTS, SEGMENTS);
-  g.rotateX(-Math.PI / 2);
-  const pos = g.attributes.position;
-  const colors = new Float32Array(pos.count * 3);
-  const rock = new Color('#5f5a66');
-  const scree = new Color('#8d8794');
-  const snow = new Color('#f6f8fc');
-  const c = new Color();
-
+function buildIsland(heights: Uint16Array) {
+  const noise = makeNoise(5);
   const sample = (u: number, v: number) => {
     const x = Math.min(SIZE - 1, Math.max(0, u * (SIZE - 1)));
     const y = Math.min(SIZE - 1, Math.max(0, v * (SIZE - 1)));
@@ -34,66 +51,93 @@ function buildTerrain(heights: Uint16Array) {
     return (h(x0, y0) * (1 - fx) + h(x1, y0) * fx) * (1 - fy) + (h(x0, y1) * (1 - fx) + h(x1, y1) * fx) * fy;
   };
 
-  for (let i = 0; i < pos.count; i++) {
-    let x = pos.getX(i), z = pos.getZ(i);
-    let r = Math.hypot(x, z) / (WIDTH / 2);
-    if (r > 0.98) {
-      // Corners fold onto the rim, so the island is a disc.
-      x *= 0.98 / r;
-      z *= 0.98 / r;
-      r = 0.98;
-      pos.setX(i, x);
-      pos.setZ(i, z);
+  // Two grids sharing the rim: the terrain on top, the rock underneath.
+  const verts = (N + 1) * (N + 1);
+  const pos = new Float32Array(verts * 2 * 3);
+  const raw = new Float32Array(verts);
+  for (let j = 0; j <= N; j++)
+    for (let i = 0; i <= N; i++) {
+      const k = j * (N + 1) + i;
+      let x = (i / N - 0.5) * WIDTH;
+      let z = (j / N - 0.5) * WIDTH;
+      // Irregular coastline instead of a perfect disc.
+      const angle = Math.atan2(z, x);
+      const rim = WIDTH * 0.5 * (0.88 + 0.12 * noise(Math.cos(angle) * 2 + 7, Math.sin(angle) * 2 + 7, 3));
+      let r = Math.hypot(x, z);
+      if (r > rim) {
+        x *= rim / r;
+        z *= rim / r;
+        r = rim;
+      }
+      const t = r / rim;
+      const edge = smoothstep(1, 0.8, t);
+      const h = sample(x / WIDTH + 0.5, z / WIDTH + 0.5);
+      raw[k] = h;
+      const detail = (noise(x * 3 + 20, z * 3 + 20) - 0.5) * 0.06;
+      const top = (h * RELIEF + detail) * edge + 0.05;
+      pos.set([x, top, z], k * 3);
+      // Underneath: a jagged block of rock, deepest under the summit.
+      const depth = Math.pow(1 - t, 0.7) * (2.4 + noise(x * 0.9, z * 0.9) * 2.2) + (noise(x * 4, z * 4) - 0.5) * 0.25 * (1 - t);
+      pos.set([x, -depth * edge + (1 - edge) * 0.05, z], (verts + k) * 3);
     }
-    const edge = smoothstep(0.98, 0.7, r);
-    const h = sample(x / WIDTH + 0.5, z / WIDTH + 0.5);
-    const y = (h * RELIEF + 0.15) * edge - (1 - edge) * 0.4;
-    pos.setY(i, y);
-    const snowLine = smoothstep(0.5, 0.68, h + (Math.sin(x * 9) * Math.cos(z * 7)) * 0.03);
-    c.copy(rock).lerp(scree, smoothstep(0.2, 0.45, h)).lerp(snow, snowLine);
-    colors.set([c.r, c.g, c.b], i * 3);
+
+  const index: number[] = [];
+  for (let j = 0; j < N; j++)
+    for (let i = 0; i < N; i++) {
+      const a = j * (N + 1) + i;
+      index.push(a, a + N + 1, a + 1, a + 1, a + N + 1, a + N + 2);
+      const b = verts + a;
+      index.push(b, b + 1, b + N + 1, b + 1, b + N + 2, b + N + 1);
+    }
+
+  const g = new BufferGeometry();
+  g.setAttribute('position', new BufferAttribute(pos, 3));
+  g.setIndex(index);
+  g.computeVertexNormals();
+
+  const normals = g.attributes.normal;
+  const colors = new Float32Array(verts * 2 * 3);
+  const rockDark = new Color('#3b3634');
+  const rock = new Color('#6e655c');
+  const scree = new Color('#8f877f');
+  const snow = new Color('#f3f6fb');
+  const shadowSnow = new Color('#c9d6ea');
+  const under = new Color('#4a423c');
+  const underDeep = new Color('#2a2523');
+  const c = new Color();
+  for (let k = 0; k < verts; k++) {
+    const ny = normals.getY(k);
+    const h = raw[k];
+    const x = pos[k * 3], z = pos[k * 3 + 2];
+    const n = noise(x * 6 + 3, z * 6 + 3);
+    // Snow needs height and a slope gentle enough to hold it.
+    const flat = smoothstep(0.55, 0.85, ny + (n - 0.5) * 0.25);
+    const high = smoothstep(0.32, 0.55, h + (n - 0.5) * 0.08);
+    const snowAmount = flat * high;
+    c.copy(rockDark).lerp(rock, smoothstep(0.1, 0.5, h)).lerp(scree, smoothstep(0.75, 0.95, ny) * 0.6);
+    c.lerp(rockDark, (1 - n) * 0.25);
+    c.lerp(ny > 0.75 ? snow : shadowSnow, snowAmount);
+    colors.set([c.r, c.g, c.b], k * 3);
+
+    const uy = pos[(verts + k) * 3 + 1];
+    c.copy(under).lerp(underDeep, smoothstep(0, -3, uy)).lerp(rockDark, noise(x * 5, z * 5) * 0.5);
+    colors.set([c.r, c.g, c.b], (verts + k) * 3);
   }
   g.setAttribute('color', new BufferAttribute(colors, 3));
-  g.computeVertexNormals();
-  return g;
-}
-
-function buildKeel() {
-  const g = new ConeGeometry(WIDTH * 0.47, 4.2, 48, 8, true);
-  g.rotateX(Math.PI);
-  g.translate(0, -2.05, 0);
-  const pos = g.attributes.position;
-  const rand = seeded(7);
-  const bumps = Array.from({ length: 12 }, () => rand());
-  for (let i = 0; i < pos.count; i++) {
-    const a = (Math.atan2(pos.getZ(i), pos.getX(i)) / (Math.PI * 2) + 1) * 12;
-    const j = Math.floor(a) % 12, f = a - Math.floor(a);
-    const k = 1 + ((bumps[j] * (1 - f) + bumps[(j + 1) % 12] * f) - 0.5) * 0.25;
-    pos.setX(i, pos.getX(i) * k);
-    pos.setZ(i, pos.getZ(i) * k);
-  }
-  g.computeVertexNormals();
   return g;
 }
 
 export function SummitIsland() {
-  const [terrain, setTerrain] = useState<BufferGeometry | null>(null);
+  const [island, setIsland] = useState<BufferGeometry | null>(null);
   const group = useRef<Group>(null);
-  const materials = useMemo(
-    () => ({
-      terrain: new MeshStandardMaterial({ vertexColors: true, roughness: 0.95, flatShading: false }),
-      keel: new MeshStandardMaterial({ color: '#4a4552', roughness: 1, flatShading: true, side: DoubleSide }),
-    }),
-    [],
-  );
-  const keel = useMemo(buildKeel, []);
+  const material = useMemo(() => new MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0 }), []);
 
   useEffect(() => {
     let cancelled = false;
     fetch(`${import.meta.env.BASE_URL}media/summit/everest-256.bin`)
       .then((r) => r.arrayBuffer())
       .then((buffer) => {
-        if (!cancelled) setTerrain(buildTerrain(new Uint16Array(buffer)));
+        if (!cancelled) setIsland(buildIsland(new Uint16Array(buffer)));
       })
       .catch(() => undefined);
     return () => {
@@ -103,14 +147,13 @@ export function SummitIsland() {
 
   useFrame(({ clock }) => {
     if (!group.current) return;
-    group.current.rotation.y = clock.elapsedTime * 0.04 + 0.6;
-    group.current.position.y = Math.sin(clock.elapsedTime * 0.4) * 0.15;
+    group.current.rotation.y = clock.elapsedTime * 0.03 + 0.6;
+    group.current.position.y = Math.sin(clock.elapsedTime * 0.4) * 0.12;
   });
 
   return (
-    <group ref={group} rotation={[0.12, 0, 0]} scale={0.72}>
-      {terrain && <mesh geometry={terrain} material={materials.terrain} />}
-      <mesh geometry={keel} material={materials.keel} />
+    <group ref={group} rotation={[0.1, 0, 0]} scale={0.8}>
+      {island && <mesh geometry={island} material={material} />}
     </group>
   );
 }
