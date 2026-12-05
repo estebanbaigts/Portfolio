@@ -9,8 +9,7 @@ the site's content. Every fact comes from the repository's README, code or docs.
 | Summit | Phase 1 : Everest complet, 11 sommets en aperçu | React, TypeScript, Three.js, R3F, Drei, GLSL, GSAP, Lenis, Zustand, Vite | estebanbaigts.github.io/Summit |
 | Automata | Terminé | JavaScript, Three.js, GSAP + ScrollTrigger, Canvas 2D, sans build | estebanbaigts.github.io/Automata |
 | Void | Terminé | React, TypeScript, Three.js, GLSL, GSAP, Lenis, Vite | estebanbaigts.github.io/Void |
-| Orbital | Terminé (casque fictif ORBITAL One) | React, TypeScript, R3F, Drei, GSAP, Lenis, Zustand, Vite | Pages renvoie 404 |
-| Nexus | v0.1 | React, TypeScript, R3F, GLSL, postprocessing, GSAP, Lenis, Vite | Pages renvoie 404 |
+| OCEAN: The Deep | Terminé | React, TypeScript, Three.js, R3F, Drei, GLSL, GSAP, Zustand, Vite, Vitest | estebanbaigts.github.io/OCEAN-THE-DEEP |
 | Yumi | Alpha publique 0.1.0-alpha.9, macOS 15+ | Swift 6, SwiftUI, AppKit, Swift Testing, XcodeGen, GitHub Actions, Remotion | estebanbaigts.github.io/Yumi |
 | Luxmeter | Script, 2024 (stage OMIND) | Python, OpenCV | — |
 | Poterne | Prototype, pas sur le Chrome Web Store | TypeScript, Chrome MV3, esbuild, Vitest, Playwright, Three.js, Vite | — |
@@ -25,7 +24,7 @@ the site's content. Every fact comes from the repository's README, code or docs.
   « conforme au RGPD », « rien ne peut fuiter », « sécurisé », « audité ». Un
   test le vérifie. Ses limites sont affichées. / Its own content rules forbid
   those words; a test checks it. Its limits are shown.
-- **Orbital, Nexus** : pas de lien « en ligne » tant que GitHub Pages renvoie
-  404. / No live link while Pages returns 404.
+- **Orbital, Nexus** : retirés du site, GitHub Pages renvoyait 404. /
+  Removed from the site, their Pages returned 404.
 - **Visuels** : uniquement des captures réelles des sites et des dépôts. /
   Only real captures of the sites and repositories.

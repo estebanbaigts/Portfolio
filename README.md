@@ -14,7 +14,7 @@ puis un monde suspendu par projet, jusqu'à une mer de nuages.
 
 1. **Le nom** — ESTEBAN BAIGTS en lettres 3D gonflées ; la caméra passe entre les deux lignes.
 2. **À propos** — profil et domaines, dans une architecture flottante.
-3. **Expérimentations** — Summit, Automata, Void.
+3. **Expérimentations** — Summit, Automata, Void, OCEAN: The Deep.
 4. **Produits** — Yumi, Luxmeter, Poterne : problème, concept, fonctionnalités, architecture.
 5. **Web design** — Ilan Varo, présenté comme une exposition.
 6. **Expertise** — uniquement les technologies que le code des projets utilise.
@@ -77,7 +77,7 @@ hanging in the air per project, down to a sea of clouds.
 
 1. **The name** — ESTEBAN BAIGTS in inflated 3D letters; the camera flies between the two lines.
 2. **About** — profile and fields, in a floating architecture.
-3. **Experiments** — Summit, Automata, Void, Orbital, Nexus.
+3. **Experiments** — Summit, Automata, Void, OCEAN: The Deep.
 4. **Products** — Yumi, Luxmeter, Poterne: problem, concept, features, architecture.
 5. **Web design** — Ilan Varo, presented as an exhibition.
 6. **Expertise** — only the technologies the projects' code actually uses.

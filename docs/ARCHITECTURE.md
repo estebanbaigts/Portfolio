@@ -16,10 +16,10 @@ then worlds hanging in the air, one per project, each with its own light.
 | --- | --- | --- | --- |
 | 01 | Le nom | Approche, les deux lignes s'écartent, la caméra passe entre elles | night → sky → calm |
 | 02 | À propos | Architecture flottante, deux cadrages | calm |
-| 03 | Expérimentations | Un monde par projet le long de −Z | summit, automata, void, orbital, nexus |
+| 03 | Expérimentations | Un monde par projet le long de −Z | summit, automata, void, ocean |
 | 04 | Produits | Idem, cadrages plus longs pour les textes | yumi, luxmeter, poterne |
 | 05 | Web design | Anneau de tirages, puis exposition en DOM | gallery |
-| 06 | Expertise | Strates dans la stratosphère | stratosphere |
+| 06 | Expertise | Constellation des outils et des projets dans la stratosphère | stratosphere |
 | 07 | Contact | Au-dessus d'une mer de nuages | golden |
 
 ## Architecture
