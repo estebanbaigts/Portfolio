@@ -28,7 +28,7 @@ export function IntroSection() {
           <p className="anchor anchor--artist" ref={registerAnchor('artist')}>
             <span className="anchor__body">
               <span data-opening="signature">
-              Web Designer
+              {t({ fr: 'Designer web', en: 'Web Designer' })}
               </span>
             </span>
           </p>

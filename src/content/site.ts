@@ -15,15 +15,15 @@ export const ABOUT = {
     en: 'Founder of Elixyre, an automation and AI agent agency for small businesses. I work with the Claude and OpenAI APIs, Make, n8n and UiPath, and I build in Python, TypeScript and React. The WebGL scenes, shaders and sites in this portfolio are the other half of the work. Every project below is public, with its code.',
   } satisfies Localized,
   domains: [
-    { name: 'AI & Agent Engineering', note: { fr: 'Agents reliés à l’API Claude', en: 'Agents on the Claude API' } },
-    { name: 'Automation', note: { fr: 'Make, n8n, UiPath certifié', en: 'Make, n8n, UiPath certified' } },
-    { name: 'Frontend Development', note: { fr: 'React, TypeScript, Vite', en: 'React, TypeScript, Vite' } },
-    { name: 'Digital Product Development', note: { fr: 'De l’idée à la release', en: 'From idea to release' } },
-    { name: 'Creative Development', note: { fr: 'Le code comme matière', en: 'Code as a material' } },
-    { name: 'Three.js & WebGL', note: { fr: 'Scènes temps réel, GLSL', en: 'Real-time scenes, GLSL' } },
-    { name: 'GSAP & animations', note: { fr: 'Timelines liées au scroll', en: 'Scroll-bound timelines' } },
-    { name: 'UI/UX & Webdesign', note: { fr: 'Mise en page, typographie, rythme', en: 'Layout, type, rhythm' } },
-  ] as { name: string; note: Localized }[],
+    { name: { fr: 'IA & agents', en: 'AI & Agent Engineering' }, note: { fr: 'Agents reliés à l’API Claude', en: 'Agents on the Claude API' } },
+    { name: { fr: 'Automatisation', en: 'Automation' }, note: { fr: 'Make, n8n, UiPath certifié', en: 'Make, n8n, UiPath certified' } },
+    { name: { fr: 'Développement front-end', en: 'Frontend Development' }, note: { fr: 'React, TypeScript, Vite', en: 'React, TypeScript, Vite' } },
+    { name: { fr: 'Produits numériques', en: 'Digital Product Development' }, note: { fr: 'De l’idée à la release', en: 'From idea to release' } },
+    { name: { fr: 'Développement créatif', en: 'Creative Development' }, note: { fr: 'Le code comme matière', en: 'Code as a material' } },
+    { name: { fr: 'Three.js & WebGL', en: 'Three.js & WebGL' }, note: { fr: 'Scènes temps réel, GLSL', en: 'Real-time scenes, GLSL' } },
+    { name: { fr: 'GSAP & animations', en: 'GSAP & animations' }, note: { fr: 'Timelines liées au scroll', en: 'Scroll-bound timelines' } },
+    { name: { fr: 'UI/UX & web design', en: 'UI/UX & Web design' }, note: { fr: 'Mise en page, typographie, rythme', en: 'Layout, type, rhythm' } },
+  ] as { name: Localized; note: Localized }[],
   /** From the CV. */
   experience: [
     {

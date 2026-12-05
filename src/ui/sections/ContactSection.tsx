@@ -26,7 +26,7 @@ export function ContactSection() {
         <div className="contact__sign" data-reveal>
           <p className="contact__name">
             Esteban Baigts
-            <span>{t({ fr: 'Ingénieur IA & web designer.', en: 'AI engineer & web designer.' })}</span>
+            <span>{t({ fr: 'Ingénieur IA & designer web.', en: 'AI engineer & web designer.' })}</span>
           </p>
           <ul className="contact__links">
             {links.map((l) => (

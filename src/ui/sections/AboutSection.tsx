@@ -26,8 +26,8 @@ export function AboutSection() {
         </h3>
         <ol className="domains">
           {ABOUT.domains.map((d, i) => (
-            <li key={d.name} className="domain" data-reveal style={{ ['--i' as string]: i }}>
-              <span className="domain__name">{d.name}</span>
+            <li key={d.name.en} className="domain" data-reveal style={{ ['--i' as string]: i }}>
+              <span className="domain__name">{t(d.name)}</span>
               <span className="domain__note">{t(d.note)}</span>
             </li>
           ))}

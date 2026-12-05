@@ -11,9 +11,9 @@ export function ExperimentsSection() {
       <header className="chapter-head">
         <ChapterMark index="03" label={{ fr: 'Expérimentations', en: 'Experiments' }} />
         <h2 id="experiments-title" className="chapter-title" data-reveal>
-          Selected
+          {t({ fr: 'Expériences', en: 'Selected' })}
           <br />
-          <em>Experiments</em>
+          <em>{t({ fr: 'choisies', en: 'Experiments' })}</em>
         </h2>
         <p className="chapter-intro" data-reveal>
           {t({
