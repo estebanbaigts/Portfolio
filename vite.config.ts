@@ -6,6 +6,10 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: './',
   plugins: [react()],
+  resolve: {
+    // Yumi's renderer (src/vendor/yumi) imports Remotion for a film wrapper we never use.
+    alias: { remotion: '/src/vendor/remotion.ts' },
+  },
   build: {
     target: 'es2022',
     chunkSizeWarningLimit: 1200,

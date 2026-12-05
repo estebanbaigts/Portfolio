@@ -1,72 +1,49 @@
 import { useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
-import { MeshPhysicalMaterial, MeshStandardMaterial, type Group, type Mesh } from 'three';
-import { rig } from '../../state/rig';
+import { useFrame, useThree } from '@react-three/fiber';
+import { MeshStandardMaterial, Vector3, type Group, type PerspectiveCamera } from 'three';
+import { smoothstep } from '../../lib/math';
+import { yumiScreen } from '../../state/yumi';
 
 const MODULES = 9;
+/** Width of Yumi's drawing in world units. */
+const WIDTH = 3.6;
 
 /**
- * 04.1 — A floating companion in Yumi's spirit: a soft body with two eyes
- * that blink and follow the pointer, and his modules orbiting like a halo.
+ * 04.1 — Yumi's scene. Yumi himself is the real character, drawn in the DOM
+ * by his own renderer (ui/YumiLive); here the scene gives him his place in
+ * the world and his modules orbit around him like the island in the notch.
  */
 export function YumiCompanion() {
-  const body = useRef<Group>(null);
-  const eyes = useRef<Mesh[]>([]);
+  const anchor = useRef<Group>(null);
   const halo = useRef<Group>(null);
-  const materials = useMemo(
-    () => ({
-      skin: new MeshPhysicalMaterial({ color: '#f5f1ff', roughness: 0.38, clearcoat: 0.8, clearcoatRoughness: 0.25, sheen: 1, sheenColor: '#c9b8ff', sheenRoughness: 0.5 }),
-      eye: new MeshStandardMaterial({ color: '#120d24', roughness: 0.2 }),
-      cheek: new MeshStandardMaterial({ color: '#ffb3c8', roughness: 0.8, transparent: true, opacity: 0.55 }),
-      module: new MeshStandardMaterial({ color: '#b9a8ff', emissive: '#6a52e0', emissiveIntensity: 0.6, roughness: 0.3 }),
-    }),
-    [],
-  );
+  const camera = useThree((s) => s.camera) as PerspectiveCamera;
+  const size = useThree((s) => s.size);
+  const tmp = useMemo(() => ({ p: new Vector3(), d: new Vector3() }), []);
+  const module = useMemo(() => new MeshStandardMaterial({ color: '#b9a8ff', emissive: '#6a52e0', emissiveIntensity: 0.7, roughness: 0.3 }), []);
 
   useFrame(({ clock }) => {
-    const t = clock.elapsedTime;
-    if (body.current) {
-      body.current.position.y = Math.sin(t * 1.1) * 0.22;
-      // Squash a little at the bottom of each bob.
-      const squash = 1 + Math.sin(t * 2.2 - 1.2) * 0.025;
-      body.current.scale.set(1 / Math.sqrt(squash), squash, 1 / Math.sqrt(squash));
-      body.current.rotation.y = rig.pointer.x * 0.45;
-      body.current.rotation.x = -rig.pointer.y * 0.25;
-    }
-    // A blink every few seconds.
-    const phase = t % 4.2;
-    const blink = phase < 0.14 ? Math.abs(Math.cos((phase / 0.14) * Math.PI)) : 1;
-    eyes.current.forEach((e) => e && (e.scale.y = Math.max(blink, 0.08)));
-    if (halo.current) halo.current.rotation.y = t * 0.25;
+    if (halo.current) halo.current.rotation.y = clock.elapsedTime * 0.25;
+    if (!anchor.current) return;
+    anchor.current.getWorldPosition(tmp.p);
+    const distance = tmp.d.copy(tmp.p).sub(camera.position).length();
+    const dz = camera.position.z - tmp.p.z;
+    tmp.p.project(camera);
+    const inFront = tmp.p.z < 1;
+    yumiScreen.x = (tmp.p.x * 0.5 + 0.5) * size.width;
+    yumiScreen.y = (-tmp.p.y * 0.5 + 0.5) * size.height;
+    const unit = size.height / (2 * Math.tan((camera.fov * Math.PI) / 360) * distance);
+    yumiScreen.size = WIDTH * unit;
+    yumiScreen.presence = inFront ? smoothstep(34, 22, dz) * smoothstep(2, 6, dz) : 0;
   });
 
   return (
-    <group scale={0.72}>
-      <group ref={body}>
-        <mesh material={materials.skin} scale={[1.25, 1.12, 1.15]}>
-          <sphereGeometry args={[1.5, 96, 64]} />
-        </mesh>
-        {[-1, 1].map((s, i) => (
-          <group key={s} position={[s * 0.5, 0.18, 1.62]} rotation={[0, s * 0.28, 0]}>
-            <mesh
-              ref={(m) => {
-                if (m) eyes.current[i] = m;
-              }}
-              material={materials.eye}
-            >
-              <capsuleGeometry args={[0.13, 0.26, 8, 16]} />
-            </mesh>
-            <mesh material={materials.cheek} position={[s * 0.32, -0.42, -0.08]} scale={[1, 0.6, 0.3]}>
-              <sphereGeometry args={[0.16, 16, 12]} />
-            </mesh>
-          </group>
-        ))}
-      </group>
+    <group>
+      <group ref={anchor} position={[0, 0.2, 0]} />
       <group ref={halo} rotation={[0.35, 0, 0.12]}>
         {Array.from({ length: MODULES }, (_, i) => {
           const a = (i / MODULES) * Math.PI * 2;
           return (
-            <mesh key={i} material={materials.module} position={[Math.cos(a) * 3.3, Math.sin(a * 2) * 0.15, Math.sin(a) * 3.3]}>
+            <mesh key={i} material={module} position={[Math.cos(a) * 3.3, Math.sin(a * 2) * 0.15, Math.sin(a) * 3.3]}>
               <boxGeometry args={[0.32, 0.32, 0.32]} />
             </mesh>
           );

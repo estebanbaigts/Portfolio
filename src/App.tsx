@@ -7,6 +7,7 @@ import { Chrome } from './ui/Chrome';
 import { Loader } from './ui/Loader';
 import { Lightbox } from './ui/parts/Lightbox';
 import { ProgressRail } from './ui/ProgressRail';
+import { YumiLive } from './ui/YumiLive';
 import { AboutSection } from './ui/sections/AboutSection';
 import { ContactSection } from './ui/sections/ContactSection';
 import { ExperimentsSection } from './ui/sections/ExperimentsSection';
@@ -64,6 +65,7 @@ export function App() {
       <Loader />
       <Chrome />
       <ProgressRail />
+      {webgl && <YumiLive />}
       <main id="content">
         <IntroSection />
         <AboutSection />

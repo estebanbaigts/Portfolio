@@ -13,7 +13,8 @@
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["vite/client"]
+    "types": ["vite/client"],
+    "paths": { "remotion": ["./src/vendor/remotion.ts"] }
   },
   "include": ["src", "vite.config.ts"]
 }
