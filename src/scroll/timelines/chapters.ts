@@ -24,6 +24,7 @@ const stop = (el: HTMLElement | null, station: Stop['station'], atmosphere?: num
 export const aboutTimeline = chapter((el) => [
   stop(block(el, 'about'), stationAt('about', { side: 'left', distance: 15, orbit: 0.3, height: 2 }), MOOD.calm),
   stop(block(el, 'about-domains'), stationAt('about', { side: 'right', distance: 12, orbit: -0.45, height: -0.5 })),
+  stop(block(el, 'about-path'), stationAt('about', { side: 'left', distance: 17, orbit: 0.6, height: 3 })),
 ]);
 
 /** Experiments and products: one world per project, alternating sides. */
@@ -35,7 +36,7 @@ const showcase = (ids: Place[], first: Place) =>
     ),
   ]);
 
-export const experimentsTimeline = showcase(['summit', 'automata', 'void', 'orbital', 'nexus'], 'summit');
+export const experimentsTimeline = showcase(['summit', 'automata', 'void', 'ocean'], 'summit');
 export const productsTimeline = showcase(['yumi', 'luxmeter', 'poterne'], 'yumi');
 
 /** 05 — A dark gallery where the prints float. */
@@ -48,7 +49,7 @@ export const webdesignTimeline = chapter((el) => [
 /** 06 — Up into the stratosphere. */
 export const expertiseTimeline = chapter((el) => [
   stop(block(el, 'expertise'), stationAt('expertise', { side: 'left', distance: 16, height: -1 }), MOOD.stratosphere),
-  stop(block(el, 'expertise-strata'), { ...stationAt('expertise', { side: 'none', distance: 9, height: 5 }), fov: 46 }),
+  stop(block(el, 'expertise-strata'), { ...stationAt('expertise', { side: 'right', distance: 20, height: 3 }), fov: 40 }),
 ]);
 
 /** 07 — Above the sea of clouds, at golden hour. */

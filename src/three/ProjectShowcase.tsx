@@ -2,9 +2,8 @@ import { AutomataGears } from './objects/AutomataGears';
 import { ExpertiseStrata } from './objects/ExpertiseStrata';
 import { FloatingObjects } from './objects/FloatingObjects';
 import { GalleryRing } from './objects/GalleryRing';
+import { OceanWindow } from './objects/OceanWindow';
 import { LuxmeterLens } from './objects/LuxmeterLens';
-import { NexusPlanet } from './objects/NexusPlanet';
-import { OrbitalHeadphones } from './objects/OrbitalHeadphones';
 import { PoterneGate } from './objects/PoterneGate';
 import { Scene } from './objects/Scene';
 import { SummitIsland } from './objects/SummitIsland';
@@ -31,11 +30,8 @@ export function ProjectShowcase() {
       <Scene place="void">
         <VoidBlob />
       </Scene>
-      <Scene place="orbital">
-        <OrbitalHeadphones />
-      </Scene>
-      <Scene place="nexus">
-        <NexusPlanet />
+      <Scene place="ocean">
+        <OceanWindow />
       </Scene>
       <Scene place="yumi">
         <YumiCompanion />

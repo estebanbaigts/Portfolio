@@ -14,14 +14,13 @@ export const WORLD = {
   summit: { x: 0, y: -1.2, z: -100 },
   automata: { x: 0, y: 0, z: -140 },
   void: { x: 0, y: 0, z: -180 },
-  orbital: { x: 0, y: 0, z: -220 },
-  nexus: { x: 0, y: 0, z: -260 },
-  yumi: { x: 0, y: 0, z: -310 },
-  luxmeter: { x: 0, y: 0, z: -350 },
-  poterne: { x: 0, y: -0.5, z: -390 },
-  gallery: { x: 0, y: 0, z: -440 },
-  expertise: { x: 0, y: 2, z: -490 },
-  contact: { x: 0, y: 6, z: -540 },
+  ocean: { x: 0, y: -0.5, z: -220 },
+  yumi: { x: 0, y: 0, z: -270 },
+  luxmeter: { x: 0, y: 0, z: -310 },
+  poterne: { x: 0, y: -0.5, z: -350 },
+  gallery: { x: 0, y: 0, z: -400 },
+  expertise: { x: 0, y: 2, z: -450 },
+  contact: { x: 0, y: 6, z: -500 },
 } satisfies Record<string, Point>;
 
 export type Place = keyof typeof WORLD;
