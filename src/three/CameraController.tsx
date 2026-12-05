@@ -24,7 +24,7 @@ export function CameraController({ parallax = 1 }: { parallax?: number }) {
   useFrame((_, rawDelta) => {
     const dt = Math.min(rawDelta, 0.1);
     const aspect = size.width / size.height;
-    const pullBack = aspect < 1.35 ? Math.pow(1.35 / aspect, 0.85) : 1;
+    const pullBack = aspect < 1.35 ? Math.pow(1.35 / aspect, 0.95) : 1;
     const opening = 1 - rig.intro;
 
     // On narrow screens the text flows over the scene, so objects stay centred.

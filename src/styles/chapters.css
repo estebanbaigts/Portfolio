@@ -140,10 +140,12 @@
 }
 
 @media (max-width: 720px) {
+  /* Under the name, aligned on its first letter. */
   .anchor--statement .anchor__body {
-    font-size: 16px;
-    white-space: normal;
-    max-width: 34vw;
+    transform: none;
+    text-align: left;
+    font-size: 17px;
+    white-space: nowrap;
   }
 }
 

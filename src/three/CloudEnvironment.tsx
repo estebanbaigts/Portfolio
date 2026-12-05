@@ -4,6 +4,7 @@ import { BoxGeometry, Vector3, type Mesh } from 'three';
 import { PUFFS, type PuffSpec } from '../config/clouds';
 import type { QualitySettings } from '../lib/quality';
 import { puffDensity } from './shaders/volume';
+import { rig } from '../state/rig';
 import { skyOpenness } from './Surroundings';
 import { createVolumeMaterial, setVolumeBounds } from './volumeMaterial';
 
@@ -44,7 +45,7 @@ function Puff({ spec, quality }: { spec: PuffSpec; quality: QualitySettings }) {
     const dz = camera.position.z - home.z;
     // The sky around the name stays clear until the camera has passed it.
     // Inside a project's own world (the deep, a studio, a workshop) there is no sky for clouds.
-    const open = skyOpenness(camera.position.z);
+    const open = skyOpenness(rig.cam.z);
     material.uniforms.uOpacity.value = open;
     const visible = camera.position.z < -2 && dz > -10 && dz < PUFF_RANGE && open > 0.01;
     mesh.current.visible = visible;

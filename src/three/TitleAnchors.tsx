@@ -21,6 +21,12 @@ const SPECS: AnchorSpec[] = [
   { key: 'scroll', line: 1, point: ([, b]) => [b.right - 1.6, b.bottom - 0.9] },
 ];
 
+/** On a narrow screen the name fills the width: the statement goes under it. */
+const NARROW: Partial<Record<TitleAnchorKey, AnchorSpec['point']>> = {
+  statement: ([, b]) => [b.left + 0.2, b.bottom - 0.5],
+};
+const NARROW_WIDTH = 720;
+
 /**
  * Projects the annotation anchors of the title to the screen and moves the
  * DOM labels there, so the words sit in the same space as the letters.
@@ -34,7 +40,8 @@ export function TitleAnchors({ lines, depth }: { lines: [LineBounds, LineBounds]
     for (const spec of SPECS) {
       const el = titleAnchors.get(spec.key);
       if (!el) continue;
-      const [x, y] = spec.point(lines);
+      const narrow = size.width <= NARROW_WIDTH;
+      const [x, y] = ((narrow && NARROW[spec.key]) || spec.point)(lines);
       const sign = spec.line === 0 ? 1 : -1;
       tmp.v
         .set(x - sign * rig.title.spreadX, y + sign * rig.title.spreadY, depth)

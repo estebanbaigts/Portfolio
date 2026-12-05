@@ -14,6 +14,7 @@ import {
   motesVertex,
   type Surrounding,
 } from './shaders/surroundings';
+import { rig } from '../state/rig';
 import { sharedUniforms } from './uniforms';
 
 interface Motes {
@@ -132,8 +133,10 @@ function Surround({ kind }: { kind: Surrounding }) {
   }, [kind, spec]);
 
   useFrame(({ camera }) => {
+    // From the scroll station, not the camera: on a narrow screen the camera
+    // pulls back and would still be inside the previous world.
+    const presence = presenceAt(rig.cam.z - p.z);
     const dz = camera.position.z - p.z;
-    const presence = presenceAt(dz);
     parts.presence.value = presence;
     if (group.current) group.current.visible = presence > 0.002;
     if (spec.floor) parts.camLocal.value.set(camera.position.x - p.x, camera.position.y - p.y - spec.floor.y, dz);
