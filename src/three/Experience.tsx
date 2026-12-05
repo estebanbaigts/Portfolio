@@ -6,11 +6,14 @@ import { useApp } from '../state/store';
 import { AtmosphereSystem } from './AtmosphereSystem';
 import { CameraController } from './CameraController';
 import { CloudEnvironment } from './CloudEnvironment';
+import { CloudPass } from './CloudPass';
 import { CloudTypography } from './CloudTypography';
+import { FpsMeter } from './FpsMeter';
 import { InteractionManager } from './InteractionManager';
 import { LightingSystem } from './LightingSystem';
 import { ProjectShowcase } from './ProjectShowcase';
 import { SeaOfClouds } from './SeaOfClouds';
+import { Surroundings } from './Surroundings';
 import { getAssets } from './assets';
 import { sharedUniforms } from './uniforms';
 
@@ -34,6 +37,8 @@ function WarmUp() {
   });
   return null;
 }
+
+const showFps = new URLSearchParams(location.search).has('fps');
 
 export function Experience() {
   const quality = useApp((s) => s.quality);
@@ -62,11 +67,15 @@ export function Experience() {
       <LightingSystem />
       <CameraController parallax={reducedMotion ? 0 : 1} />
       <InteractionManager enabled={!reducedMotion} />
-      <CloudEnvironment quality={quality} />
       <CloudTypography quality={quality} />
+      <Surroundings />
       <ProjectShowcase />
-      <SeaOfClouds quality={quality} />
+      <CloudPass scale={quality.cloudScale}>
+        <CloudEnvironment quality={quality} />
+      </CloudPass>
+      <SeaOfClouds />
       <WarmUp />
+      {showFps && <FpsMeter />}
     </Canvas>
   );
 }

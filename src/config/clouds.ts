@@ -25,6 +25,6 @@ export const PUFFS: PuffSpec[] = [
   { position: [-20, -7, -330], radius: [8, 3, 5], seed: 12 },
 
   // High altitude, before the sea of clouds.
-  { position: [16, 6, -440], radius: [9, 3.5, 5], seed: 13 },
-  { position: [-22, 2, -470], radius: [10, 4, 6], seed: 14 },
+  { position: [38, 10, -432], radius: [9, 3.5, 5], seed: 13 },
+  { position: [-36, -4, -478], radius: [10, 4, 6], seed: 14 },
 ];

@@ -137,7 +137,11 @@ void main() {
     float d = density(p, dist);
     if (d > 0.002) {
       if (firstHit < 0.0) firstHit = t;
-      vec3 sun = uSunColor * sunTransmittance(lightDepth(p), cosTheta) * surfaceShade(p);
+      float od = lightDepth(p);
+      // Beer-powder: the sunlit rims of dense cloud darken a little, which is
+      // what makes real cumulus read as volume rather than cotton wool.
+      float powder = mix(1.0, 1.0 - exp(-d * uExtinction * 2.0), 0.55 * (1.0 - smoothstep(-0.2, 0.6, cosTheta)));
+      vec3 sun = uSunColor * sunTransmittance(od, cosTheta) * surfaceShade(p) * powder;
       vec3 light = sun + ambient(p, dist);
       float sigma = d * uExtinction;
       float stepT = exp(-sigma * baseStep);
@@ -193,14 +197,24 @@ float smin(float a, float b, float k) {
   return mix(b, a, h) - k * h * (1.0 - h);
 }
 
+float seedHash(float n) {
+  return fract(sin(n * 91.3458 + uSeed * 47.453) * 43758.5453);
+}
+
+// A cumulus: a wide flat base, then towers of uneven size that rise toward
+// the middle, each placed from the seed so no two clouds share a silhouette.
 float body(vec3 p) {
   vec3 q = p - uCenter;
   vec3 r = uRadius;
-  float flip = sign(sin(uSeed * 12.9898) + 0.001);
-  q.x *= flip;
-  float d = sdEllipsoid(q - vec3(-0.42, -0.12, 0.05) * r, r * vec3(0.55, 0.55, 0.7));
-  d = smin(d, sdEllipsoid(q - vec3(0.4, -0.08, -0.1) * r, r * vec3(0.58, 0.6, 0.72)), 0.35 * r.y);
-  d = smin(d, sdEllipsoid(q - vec3(0.02, 0.2, 0.0) * r, r * vec3(0.55, 0.72, 0.7)), 0.35 * r.y);
+  float d = sdEllipsoid(q - vec3(0.0, -0.18, 0.0) * r, r * vec3(0.95, 0.38, 0.8));
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float x = (seedHash(fi) - 0.5) * 1.3;
+    float z = (seedHash(fi + 7.0) - 0.5) * 0.8;
+    float size = 0.32 + 0.3 * seedHash(fi + 13.0) * (1.0 - abs(x) * 0.6);
+    float y = -0.15 + size * 0.75 + (1.0 - abs(x)) * 0.12;
+    d = smin(d, length((q - vec3(x, y, z) * r) / r) * r.y - size * r.y, 0.22 * r.y);
+  }
   return max(d, -(q.y + 0.42 * r.y));
 }
 
@@ -221,7 +235,11 @@ float density(vec3 p, float dist) {
   float s = sd - (shapeNoise(p) - 0.62) * uPuff;
   float d = smoothstep(uSoft, -uSoft * 1.6, s);
   if (d <= 0.0) return 0.0;
-  float detail = texture(uNoise, p * uNoiseScale * 2.6 + uWind * uTime * 1.5 + uSeed * 0.37).g;
+  vec3 dp = p * uNoiseScale * 3.4 + uWind * uTime * 1.5 + uSeed * 0.37;
+  float detail = texture(uNoise, dp).g * 0.7 + texture(uNoise, dp * 2.7).g * 0.3;
+  // Wisps toward the base and the edges, crisp billows on top.
+  float heightFrac = clamp((p.y - uCenter.y) / uRadius.y * 0.5 + 0.5, 0.0, 1.0);
+  detail = mix(1.0 - detail, detail, smoothstep(0.25, 0.6, heightFrac));
   float erosion = uErode * (1.0 - d);
   d = clamp((d - detail * erosion) / max(1.0 - detail * erosion, 0.05), 0.0, 1.0);
   return d * uDensity;
@@ -240,60 +258,5 @@ vec3 ambient(vec3 p, float dist) {
   float h = clamp((p.y - uCenter.y) / (uRadius.y * 1.4) + 0.5, 0.0, 1.0);
   float occlusion = 0.45 + 0.55 * exp(min(dist + margin(), 0.0) / uRadius.y * 2.5);
   return mix(uAmbBottom, uAmbTop, h) * occlusion;
-}
-`;
-
-/* ------------------------------------------------------------------------ */
-/* Layers: a cloud bank or a sea of clouds, shaped along one axis.           */
-/* ------------------------------------------------------------------------ */
-
-export const layerDensity = /* glsl */ `
-uniform vec3 uAxis;
-uniform float uCoverage;
-uniform float uDensity;
-uniform float uShapeScale;
-uniform float uDetailScale;
-uniform float uErode;
-uniform float uEdgeFade;
-
-float profileHeight(vec3 p) {
-  vec3 size = uBoxMax - uBoxMin;
-  return dot(p - uBoxMin, uAxis) / dot(size, abs(uAxis));
-}
-
-float sceneDistance(vec3 p) {
-  return -1.0;
-}
-
-float coverage(vec3 p) {
-  float h = clamp(profileHeight(p), 0.0, 1.0);
-  float profile = smoothstep(0.0, 0.28, h) * smoothstep(1.0, 0.5, h);
-  // Fade at the sides only: along its axis the layer is shaped by the profile.
-  vec3 edge = min(p - uBoxMin, uBoxMax - p) + abs(uAxis) * 1e4;
-  float fade = smoothstep(0.0, uEdgeFade, min(edge.x, min(edge.y, edge.z)));
-  float shape = texture(uNoise, p * uShapeScale + uWind * uTime * 0.6).r;
-  return clamp(remap(shape * profile * fade, 1.0 - uCoverage, 1.0, 0.0, 1.0), 0.0, 1.0);
-}
-
-float density(vec3 p, float dist) {
-  float d = coverage(p);
-  if (d <= 0.0) return 0.0;
-  float detail = texture(uNoise, p * uDetailScale + uWind * uTime * 1.5).g;
-  float erosion = uErode * (1.0 - d);
-  d = clamp((d - detail * erosion) / max(1.0 - detail * erosion, 0.05), 0.0, 1.0);
-  return d * uDensity;
-}
-
-float lightDensity(vec3 p) {
-  return coverage(p) * uDensity;
-}
-
-float surfaceShade(vec3 p) {
-  return 1.0;
-}
-
-vec3 ambient(vec3 p, float dist) {
-  float h = clamp((p.y - uBoxMin.y) / (uBoxMax.y - uBoxMin.y), 0.0, 1.0);
-  return mix(uAmbBottom, uAmbTop, h);
 }
 `;

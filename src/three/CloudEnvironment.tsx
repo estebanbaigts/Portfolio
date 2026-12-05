@@ -4,12 +4,13 @@ import { BoxGeometry, Vector3, type Mesh } from 'three';
 import { PUFFS, type PuffSpec } from '../config/clouds';
 import type { QualitySettings } from '../lib/quality';
 import { puffDensity } from './shaders/volume';
+import { skyOpenness } from './Surroundings';
 import { createVolumeMaterial, setVolumeBounds } from './volumeMaterial';
 
 const unitBox = new BoxGeometry(1, 1, 1);
 
 /** Draw distance for the puffs, in world units. */
-const PUFF_RANGE = 120;
+const PUFF_RANGE = 90;
 
 function Puff({ spec, quality }: { spec: PuffSpec; quality: QualitySettings }) {
   const mesh = useRef<Mesh>(null);
@@ -21,11 +22,11 @@ function Puff({ spec, quality }: { spec: PuffSpec; quality: QualitySettings }) {
         uCenter: { value: new Vector3(...spec.position) },
         uRadius: { value: radius },
         uSeed: { value: spec.seed * 0.137 },
-        uPuff: { value: Math.min(radius.y * 0.75, 2.2) },
+        uPuff: { value: Math.min(radius.y * 0.9, 2.6) },
         uSoft: { value: 0.12 },
-        uErode: { value: 0.6 },
+        uErode: { value: 0.85 },
         uDensity: { value: 1 },
-        uNoiseScale: { value: 0.15 },
+        uNoiseScale: { value: 0.12 },
       },
       maxSteps: Math.round(quality.cloudSteps * 0.6),
       lightSteps: Math.max(2, quality.lightSteps - 1),
@@ -42,7 +43,10 @@ function Puff({ spec, quality }: { spec: PuffSpec; quality: QualitySettings }) {
     if (!mesh.current) return;
     const dz = camera.position.z - home.z;
     // The sky around the name stays clear until the camera has passed it.
-    const visible = camera.position.z < -2 && dz > -10 && dz < PUFF_RANGE;
+    // Inside a project's own world (the deep, a studio, a workshop) there is no sky for clouds.
+    const open = skyOpenness(camera.position.z);
+    material.uniforms.uOpacity.value = open;
+    const visible = camera.position.z < -2 && dz > -10 && dz < PUFF_RANGE && open > 0.01;
     mesh.current.visible = visible;
     if (!visible) return;
     center.copy(home);

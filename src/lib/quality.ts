@@ -13,12 +13,14 @@ export interface QualitySettings {
   noiseSize: number;
   particles: number;
   puffs: number;
+  /** Resolution of the cloud pass, as a fraction of the CSS size of the screen. */
+  cloudScale: number;
 }
 
 const SETTINGS: Record<QualityTier, QualitySettings> = {
-  high: { tier: 'high', maxDpr: 1.5, minDpr: 0.75, cloudSteps: 96, lightSteps: 5, titleStep: 0.07, noiseSize: 64, particles: 2400, puffs: 14 },
-  medium: { tier: 'medium', maxDpr: 1.15, minDpr: 0.6, cloudSteps: 64, lightSteps: 4, titleStep: 0.1, noiseSize: 64, particles: 1200, puffs: 10 },
-  low: { tier: 'low', maxDpr: 0.85, minDpr: 0.5, cloudSteps: 40, lightSteps: 2, titleStep: 0.15, noiseSize: 48, particles: 500, puffs: 6 },
+  high: { tier: 'high', maxDpr: 1.75, minDpr: 1, cloudSteps: 80, lightSteps: 4, titleStep: 0.07, noiseSize: 64, particles: 2400, puffs: 14, cloudScale: 0.6 },
+  medium: { tier: 'medium', maxDpr: 1.25, minDpr: 0.75, cloudSteps: 56, lightSteps: 3, titleStep: 0.1, noiseSize: 64, particles: 1200, puffs: 10, cloudScale: 0.5 },
+  low: { tier: 'low', maxDpr: 1, minDpr: 0.6, cloudSteps: 32, lightSteps: 2, titleStep: 0.15, noiseSize: 48, particles: 500, puffs: 6, cloudScale: 0.4 },
 };
 
 export function supportsWebGL2() {
