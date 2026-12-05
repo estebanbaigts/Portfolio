@@ -51,7 +51,7 @@ export function ContactSection() {
           © 2026 Esteban Baigts · {t({ fr: 'Conçu et développé à la main', en: 'Designed and built by hand' })} · React, Three.js, GLSL, GSAP.
         </p>
         <p>
-          <a href="https://github.com/estebanbaigts/estebanbaigts" target="_blank" rel="noreferrer">
+          <a href="https://github.com/estebanbaigts/Portfolio" target="_blank" rel="noreferrer">
             {t({ fr: 'Code de ce site', en: 'Code of this site' })} ↗
           </a>
         </p>
