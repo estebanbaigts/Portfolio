@@ -72,6 +72,10 @@ export async function createTitleField(lines: [string, string]): Promise<TitleFi
   // Fit both lines in their own half of the canvas: the shader reads the
   // first name from the upper half and the last name from the lower half.
   ctx.font = `400 100px ${family}`;
+  // A gap between the letters: each one inflates into its own cushion
+  // instead of melting into its neighbours.
+  const SPACING = 0.13;
+  ctx.letterSpacing = `${SPACING * 100}px`;
   const boxes = lines.map((l) => ctx.measureText(l));
   const widest = Math.max(...boxes.map((m) => m.width));
   const tallest = Math.max(...boxes.map((m) => m.actualBoundingBoxAscent + m.actualBoundingBoxDescent));
@@ -81,6 +85,7 @@ export async function createTitleField(lines: [string, string]): Promise<TitleFi
   ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = '#fff';
   ctx.font = `400 ${size}px ${family}`;
+  ctx.letterSpacing = `${(SPACING * size).toFixed(1)}px`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
   // An editorial stagger: the first name leans left, the last name right.

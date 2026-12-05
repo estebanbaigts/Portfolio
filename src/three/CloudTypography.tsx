@@ -74,8 +74,11 @@ export function CloudTypography({ quality }: { quality: QualitySettings }) {
         uOpacity: { value: 1 },
         uBoxMin: { value: new Vector3() },
         uBoxMax: { value: new Vector3() },
-        uMaxSteps: { value: quality.tier === 'low' ? 64 : 110 },
+        uMaxSteps: { value: quality.tier === 'low' ? 90 : 170 },
         uColor: { value: new Color('#fffaf2') },
+        // Ink contour around each letter, off.
+        uOutline: { value: 0 },
+        uInk: { value: new Color('#0b0b10') },
       },
       side: BackSide,
       transparent: true,

@@ -32,6 +32,8 @@ uniform mat3 uRotation;
 uniform vec2 uSplit;
 uniform float uWobble;
 uniform float uOpacity;
+uniform float uOutline;
+uniform vec3 uInk;
 
 uniform vec3 uBoxMin;
 uniform vec3 uBoxMax;
@@ -59,10 +61,35 @@ vec2 boxHit(vec3 ro, vec3 rd, vec3 bmin, vec3 bmax) {
 // Distance to one line of the name. The field holds both lines, the first
 // in its upper half; each line is read only from its own half so the two can
 // be pulled apart.
+// Bilinear filtering makes the slope of the field jump at every texel, which
+// shows on the sides of the letters as fine stripes. Normals read the field
+// through a cubic B-spline instead (four bilinear taps), which is smooth.
+bool gSmooth = false;
+
+float fieldCubic(vec2 uv) {
+  vec2 size = vec2(textureSize(uField, 0));
+  vec2 st = uv * size - 0.5;
+  vec2 i = floor(st);
+  vec2 f = st - i;
+  vec2 f2 = f * f, f3 = f2 * f;
+  vec2 w0 = (1.0 - 3.0 * f + 3.0 * f2 - f3) / 6.0;
+  vec2 w1 = (4.0 - 6.0 * f2 + 3.0 * f3) / 6.0;
+  vec2 w2 = (1.0 + 3.0 * f + 3.0 * f2 - 3.0 * f3) / 6.0;
+  vec2 w3 = f3 / 6.0;
+  vec2 s0 = w0 + w1, s1 = w2 + w3;
+  vec2 c0 = (i - 0.5 + w1 / s0 + 0.5) / size;
+  vec2 c1 = (i + 1.5 + w3 / s1 + 0.5) / size;
+  return mix(
+    mix(texture(uField, vec2(c1.x, c1.y)).r, texture(uField, vec2(c0.x, c1.y)).r, s0.x),
+    mix(texture(uField, vec2(c1.x, c0.y)).r, texture(uField, vec2(c0.x, c0.y)).r, s0.x),
+    s0.y);
+}
+
 float line(vec2 xy, float upper) {
   vec2 uv = xy / uFieldSize + 0.5;
   vec2 inside = clamp(uv, 0.0, 1.0);
-  float d = (texture(uField, inside).r * 2.0 - 1.0) * uRange + length((uv - inside) * uFieldSize);
+  float raw = gSmooth ? fieldCubic(inside) : texture(uField, inside).r;
+  float d = (raw * 2.0 - 1.0) * uRange + length((uv - inside) * uFieldSize);
   float wrongHalf = upper > 0.5 ? step(uv.y, 0.5) : step(0.5, uv.y);
   return d + wrongHalf * uRange * 2.0;
 }
@@ -90,19 +117,22 @@ float letters(vec3 p) {
 }
 
 vec3 normalAt(vec3 p) {
-  const vec2 k = vec2(1.0, -1.0) * 0.035;
-  return normalize(
+  const vec2 k = vec2(1.0, -1.0) * 0.03;
+  gSmooth = true;
+  vec3 n = normalize(
     k.xyy * letters(p + k.xyy) +
     k.yyx * letters(p + k.yyx) +
     k.yxy * letters(p + k.yxy) +
     k.xxx * letters(p + k.xxx)
   );
+  gSmooth = false;
+  return n;
 }
 
 float softShadow(vec3 p, vec3 l) {
   float res = 1.0;
   float t = 0.06;
-  for (int i = 0; i < 24; i++) {
+  for (int i = 0; i < 14; i++) {
     float h = letters(p + l * t);
     res = min(res, 9.0 * h / t);
     t += clamp(h, 0.05, 0.6);
@@ -134,7 +164,7 @@ void main() {
   float closestT = t;
   bool found = false;
 
-  for (int i = 0; i < 160; i++) {
+  for (int i = 0; i < 200; i++) {
     if (i >= uMaxSteps || t > tEnd) break;
     float d = letters(ro + rd * t);
     if (d < closest) {
@@ -145,42 +175,64 @@ void main() {
       found = true;
       break;
     }
-    t += d * 0.85;
+    // The bobbing wave bends the field: step shorter near the surface so rays never jump through a side.
+    t += d * (d < 0.4 ? 0.55 : 0.85);
+  }
+  // A ray that runs out of steps while still inside the box is creeping
+  // along a side of a letter: it touches it, it does not miss it.
+  if (!found && t <= tEnd && closest < 0.05) {
+    found = true;
+    t = closestT;
   }
 
   // Antialiased silhouette: rays that only graze the letters keep a
   // partial coverage over roughly one pixel.
   float footprint = 0.0016 * closestT;
-  float coverage = found ? 1.0 : 1.0 - smoothstep(0.0, footprint, closest);
+  // Ink outline: rays that pass just outside a letter draw a black line
+  // around it, a few pixels wide whatever the distance.
+  float outlineWidth = uOutline * 0.0045 * closestT;
+  float coverage = found ? 1.0 : 1.0 - smoothstep(outlineWidth, outlineWidth + footprint, closest);
   if (coverage <= 0.0) discard;
   if (!found) t = closestT;
+  else {
+    // A few exact steps onto the surface, so the edges do not show the march as stripes.
+    for (int k = 0; k < 4; k++) t += letters(ro + rd * t);
+  }
 
   vec3 p = ro + rd * t;
   vec3 n = normalAt(p);
   vec3 v = -rd;
-  vec3 l = normalize(uSunDir);
+  // A studio light of its own: the name stays the same white whatever the
+  // sky does around it (night at the opening, blue by day).
+  vec3 l = normalize(vec3(-0.45, 0.8, 0.6));
 
-  float wrap = 0.45;
+  float wrap = 0.6;
   float diffuse = clamp((dot(n, l) + wrap) / (1.0 + wrap), 0.0, 1.0);
   float shadow = softShadow(p + n * 0.02, l);
   float ao = occlusion(p, n);
 
-  vec3 sky = mix(uAmbBottom, uAmbTop, n.y * 0.5 + 0.5);
-  vec3 color = uColor * (uSunColor * diffuse * mix(0.35, 1.0, shadow) * 0.42 + sky * ao * 0.95);
+  // Soft cool fill from below, white from above: shading, never grey patches.
+  vec3 fill = mix(vec3(0.78, 0.83, 0.96), vec3(1.0), n.y * 0.5 + 0.5);
+  float light = 0.5 + 0.5 * diffuse * mix(0.7, 1.0, shadow);
+  vec3 color = uColor * fill * light * mix(0.6, 1.0, ao * ao);
 
-  // Light glowing through the thin edges, as in a balloon against the sun.
-  float through = pow(clamp(dot(v, -l) * 0.5 + 0.5, 0.0, 1.0), 3.0) * (1.0 - ao * 0.5);
-  color += uSunColor * through * 0.08;
-
-  // Satin sheen and sky reflected on grazing faces.
+  // Satin sheen on the curves.
   vec3 h = normalize(l + v);
-  float spec = pow(clamp(dot(n, h), 0.0, 1.0), 48.0) * shadow;
+  float spec = pow(clamp(dot(n, h), 0.0, 1.0), 40.0) * mix(0.6, 1.0, shadow);
   float fresnel = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 3.0);
-  color += uSunColor * spec * 0.12;
-  color = mix(color, uAmbTop * 1.15, fresnel * 0.35);
+  color += vec3(1.0) * spec * 0.1;
+  color = mix(color, vec3(1.0), fresnel * 0.12);
+  // Filmic tone mapping turns 1.0 into a light grey: lift it so white stays white.
+  color *= 1.5;
 
   float fogAmount = 1.0 - exp(-pow(uFogDensity * t, 2.0));
   color = mix(color, uFogColor, fogAmount);
+
+  // The same ink where the surface turns away: each letter gets its contour,
+  // even where it passes in front of another.
+  float rimInk = smoothstep(0.2, 0.08, dot(n, v));
+  float ink = found ? rimInk : 1.0;
+  color = mix(color, uInk, ink * uOutline);
 
   gl_FragColor = vec4(color, 1.0);
   #include <tonemapping_fragment>
