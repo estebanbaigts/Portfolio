@@ -11,10 +11,11 @@ export interface Point {
 
 export const WORLD = {
   about: { x: 0, y: -0.5, z: -50 },
-  summit: { x: 0, y: -1.2, z: -100 },
-  automata: { x: 0, y: 0, z: -140 },
+  // OCEAN, the reference piece, opens the experiments.
+  ocean: { x: 0, y: -0.5, z: -100 },
+  summit: { x: 0, y: -1.2, z: -140 },
   void: { x: 0, y: 0, z: -180 },
-  ocean: { x: 0, y: -0.5, z: -220 },
+  automata: { x: 0, y: 0, z: -220 },
   yumi: { x: 0, y: 0, z: -270 },
   luxmeter: { x: 0, y: 0, z: -310 },
   poterne: { x: 0, y: -0.5, z: -350 },

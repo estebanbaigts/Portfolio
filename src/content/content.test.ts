@@ -43,6 +43,19 @@ describe('content', () => {
     }
   });
 
+  it('opens the experiments with OCEAN, the one flagship', () => {
+    expect(EXPERIMENTS[0].id).toBe('ocean');
+    expect(EXPERIMENTS.filter((p) => p.featured).map((p) => p.id)).toEqual(['ocean']);
+  });
+
+  it('tells every experiment fully, with a live version and its code', () => {
+    for (const p of EXPERIMENTS) {
+      expect(p.live, p.id).toMatch(/^https:\/\//);
+      expect(p.challenges.fr.length, p.id).toBeGreaterThan(2);
+      expect(p.choices.fr.length, p.id).toBeGreaterThan(1);
+    }
+  });
+
   it('links every project to its repository', () => {
     for (const p of [...EXPERIMENTS, ...PRODUCTS]) expect(p.repo).toMatch(/^https:\/\/github\.com\/estebanbaigts\//);
   });

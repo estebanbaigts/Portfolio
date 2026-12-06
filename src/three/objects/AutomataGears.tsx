@@ -65,7 +65,7 @@ const RING_PITCH = 3;
 const PLANET_PITCH = 1.5;
 
 /**
- * 03.2 — Automata's planetary train, rebuilt: a 36-tooth ring gear and two
+ * 03.4 — Automata's planetary train, rebuilt: a 36-tooth ring gear and two
  * 18-tooth planets on a turning carrier. With half the ring's teeth, each
  * planet spins backwards as fast as the carrier turns, and stays in mesh.
  */

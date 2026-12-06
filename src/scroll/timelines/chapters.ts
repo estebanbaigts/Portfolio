@@ -36,7 +36,7 @@ const showcase = (ids: Place[], first: Place) =>
     ),
   ]);
 
-export const experimentsTimeline = showcase(['summit', 'automata', 'void', 'ocean'], 'summit');
+export const experimentsTimeline = showcase(['ocean', 'summit', 'void', 'automata'], 'ocean');
 export const productsTimeline = showcase(['yumi', 'luxmeter', 'poterne'], 'yumi');
 
 /** 05 — A dark gallery where the prints float. */

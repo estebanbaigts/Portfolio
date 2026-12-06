@@ -17,6 +17,10 @@ const LABELS = {
   architecture: { fr: 'Architecture', en: 'Architecture' },
   choices: { fr: 'Choix de conception', en: 'Design choices' },
   limits: { fr: 'Ses limites, dites clairement', en: 'Its limits, stated plainly' },
+  idea: { fr: 'L’idée', en: 'The idea' },
+  experience: { fr: 'L’expérience', en: 'The experience' },
+  challenges: { fr: 'Défis techniques', en: 'Technical challenges' },
+  featured: { fr: 'Projet phare', en: 'Flagship' },
   visuals: { fr: 'Visuels', en: 'Visuals' },
   details: { fr: 'Détails', en: 'Details' },
   noVisual: { fr: 'Outil en ligne de commande : pas de capture publiée.', en: 'A command-line tool: no published screenshot.' },
@@ -30,6 +34,45 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
         ↗
       </span>
     </a>
+  );
+}
+
+function Ticks({ items }: { items: string[] }) {
+  return (
+    <ul className="ticks">
+      {items.map((f) => (
+        <li key={f}>{f}</li>
+      ))}
+    </ul>
+  );
+}
+
+/** An experiment: the idea, what you live through, what was hard, what was chosen. */
+function ExperimentFacts({ project }: { project: Project }) {
+  const t = useT();
+  return (
+    <dl className="project__facts" data-reveal>
+      <div>
+        <dt>{t(LABELS.idea)}</dt>
+        <dd>{t(project.concept)}</dd>
+      </div>
+      <div>
+        <dt>{t(LABELS.experience)}</dt>
+        <dd>{t(project.experience)}</dd>
+      </div>
+      <div className="project__facts-wide">
+        <dt>{t(LABELS.challenges)}</dt>
+        <dd>
+          <Ticks items={t(project.challenges)} />
+        </dd>
+      </div>
+      <div className="project__facts-wide">
+        <dt>{t(LABELS.choices)}</dt>
+        <dd>
+          <Ticks items={t(project.choices)} />
+        </dd>
+      </div>
+    </dl>
   );
 }
 
@@ -89,11 +132,7 @@ export function ProjectDetails({ project }: { project: Project | Product }) {
           )}
         </dl>
       ) : (
-        <ul className="ticks project__highlights" data-reveal>
-          {t((project as Project).highlights).map((h) => (
-            <li key={h}>{h}</li>
-          ))}
-        </ul>
+        <ExperimentFacts project={project as Project} />
       )}
 
       <p className="project__stack" data-reveal>
@@ -144,6 +183,7 @@ function ProjectHead({ project, headingId }: { project: Project | Product; headi
     <header className="project__head" data-reveal>
       <p className="project__meta">
         <span className={`status status--${project.status}`}>{t(STATUS_LABEL[project.status])}</span>
+        {'featured' in project && project.featured && <span className="project__flag">{t(LABELS.featured)}</span>}
       </p>
       <h3 id={headingId} className="project__name">
         {project.name}
@@ -167,7 +207,7 @@ export function ProjectArticle({ project, side }: { project: Project | Product; 
   const headingId = `project-${project.id}`;
 
   return (
-    <article className={`project project--${side}${product ? ' project--product' : ''}`} data-station={project.id} aria-labelledby={headingId}>
+    <article className={`project project--${side}${product ? ' project--product' : ''}${!product && (project as Project).featured ? ' project--feature' : ''}`} data-station={project.id} aria-labelledby={headingId}>
       <div className="project__panel">
         <ProjectHead project={project} headingId={headingId} />
 

@@ -17,8 +17,8 @@ export function ProductsSection() {
         </h2>
         <p className="chapter-intro" data-reveal>
           {t({
-            fr: 'Des logiciels pensés pour servir : le problème, l’idée, ce qui est construit et ce qui ne l’est pas encore.',
-            en: 'Software made to be used: the problem, the idea, what is built and what is not yet.',
+            fr: 'Des logiciels pensés pour servir : le problème, l’idée, l’architecture, ce qui est construit et ce qui ne l’est pas encore.',
+            en: 'Software made to be used: the problem, the idea, the architecture, what is built and what is not yet.',
           })}
         </p>
       </header>

@@ -147,7 +147,7 @@ void main() {
 `;
 
 /**
- * 03.4 — A window cut into the ocean, after OCEAN: The Deep: a disc of
+ * 03.1 — A window cut into the ocean, after OCEAN: The Deep: a disc of
  * moving sea with foam on the crests, hanging over a column that sinks from
  * sunlit blue into the dark, where bioluminescent specks pulse.
  */

@@ -37,7 +37,14 @@ export interface Project {
   status: ProjectStatus;
   statusNote?: Localized;
   summary: Localized;
-  highlights: Localized<string[]>;
+  /** The idea behind it. */
+  concept: Localized;
+  /** What the visitor lives through. */
+  experience: Localized;
+  challenges: Localized<string[]>;
+  choices: Localized<string[]>;
+  /** The reference piece of its chapter: given more room. */
+  featured?: boolean;
   tech: string[];
   media: ProjectMedia[];
   live?: string;
@@ -51,122 +58,52 @@ const media = (src: string, fr: string, en: string, ratio = 1.6): ProjectMedia =
 
 export const EXPERIMENTS: Project[] = [
   {
-    id: 'summit',
-    name: 'Summit',
-    kicker: { fr: 'The World Above : douze sommets en relief réel', en: 'The World Above: twelve summits in real relief' },
-    status: 'in-progress',
-    statusNote: { fr: 'Phase 1 : l’Everest est complet, les onze autres sommets sont en aperçu', en: 'Phase 1: Everest is complete, the other eleven summits are previews' },
-    summary: {
-      fr: 'Une expérience WebGL d’exploration des grands sommets, construite sur de vraies données d’élévation. Un globe 3D mène à douze montagnes ; sur l’Everest, on suit la voie du col Sud en onze étapes, avec un mode ascension et une météo simulée ou en direct.',
-      en: 'A WebGL journey across the great summits, built on real elevation data. A 3D globe leads to twelve mountains; on Everest you follow the South Col route in eleven stages, with an ascent mode and simulated or live weather.',
-    },
-    highlights: {
-      fr: [
-        'Relief reconstruit depuis les AWS Terrain Tiles, à l’échelle verticale réelle',
-        'Itinéraire tracé par A* sur le terrain entre des points documentés',
-        'Météo en direct via Open-Meteo, toujours étiquetée comme telle',
-        'Résolution de rendu ajustée en continu selon le fps mesuré',
-      ],
-      en: [
-        'Relief rebuilt from AWS Terrain Tiles at true vertical scale',
-        'Route traced by A* over the terrain between documented points',
-        'Live weather from Open-Meteo, always labelled as such',
-        'Render resolution adjusted continuously from the measured fps',
-      ],
-    },
-    tech: ['React', 'TypeScript', 'Three.js', 'React Three Fiber', 'GLSL', 'GSAP', 'Lenis', 'Zustand', 'Vite'],
-    media: [
-      media('summit/globe', 'Le globe de Summit et ses douze sommets', 'The Summit globe and its twelve summits'),
-      media('summit/everest', 'L’Everest en relief, avec l’itinéraire et la météo', 'Everest in relief, with the route and the weather'),
-    ],
-    live: 'https://estebanbaigts.github.io/Summit/',
-    repo: `${GH}/Summit`,
-    mood: 'summit',
-  },
-  {
-    id: 'automata',
-    name: 'Automata',
-    kicker: { fr: 'Une machine imaginaire, pièce par pièce', en: 'An imaginary machine, part by part' },
-    status: 'complete',
-    summary: {
-      fr: 'Le site d’une machine futuriste qu’on regarde démarrer, qu’on fait tourner et qu’on démonte au scroll : 34 pièces en vue éclatée, huit sous-ensembles à inspecter et un flux d’énergie en particules. Tout est modélisé par le code, sans aucun fichier 3D.',
-      en: 'The site of a futuristic machine you watch boot up, spin and take apart as you scroll: 34 parts in an exploded view, eight sub-assemblies to inspect and an energy flow of particles. Everything is modelled in code, without a single 3D file.',
-    },
-    highlights: {
-      fr: [
-        'Couronne de 36 dents et satellites de 18 dents calés pour s’engrener réellement',
-        'Bloom sélectif : seuls les éléments émissifs brillent, le métal reste net',
-        'Aucune étape de build : modules ES chargés par une import map',
-      ],
-      en: [
-        'A 36-tooth ring gear and 18-tooth planets phased to really mesh',
-        'Selective bloom: only emissive parts glow, the metal stays crisp',
-        'No build step: ES modules loaded through an import map',
-      ],
-    },
-    tech: ['JavaScript', 'Three.js', 'GSAP', 'ScrollTrigger', 'Canvas 2D'],
-    media: [
-      media('automata/start', 'Le démarrage de la machine Automata', 'The Automata machine booting up'),
-      media('automata/exploded', 'La vue éclatée et ses étiquettes', 'The exploded view and its labels'),
-      media('automata/system', 'Le carter transparent et le flux d’énergie', 'The see-through casing and the energy flow'),
-    ],
-    live: 'https://estebanbaigts.github.io/Automata/',
-    repo: `${GH}/Automata`,
-    mood: 'automata',
-  },
-  {
-    id: 'void',
-    name: 'Void',
-    kicker: { fr: 'Chrome liquide et shaders écrits à la main', en: 'Liquid chrome and hand-written shaders' },
-    status: 'complete',
-    summary: {
-      fr: 'L’expérience d’un studio de creative coding fictif : une sphère de chrome liquide, des shaders GLSL écrits à la main et une narration entièrement pilotée par le scroll, avec cinq études : distorsion liquide, sphère chromée, champ de particules, relief de bruit et géométrie qui se transforme.',
-      en: 'The experience of a fictional creative coding studio: a liquid chrome sphere, hand-written GLSL shaders and a story driven entirely by the scroll, with five studies: liquid distortion, chrome sphere, particle field, noise relief and morphing geometry.',
-    },
-    highlights: {
-      fr: [
-        'Reflets d’un studio photo 100 % procédural, sans image HDR',
-        'Normales recalculées par différences finies après déformation',
-        'Une seule timeline GSAP maîtresse : une unité, une hauteur d’écran',
-      ],
-      en: [
-        'Reflections of a fully procedural photo studio, no HDR image',
-        'Normals recomputed by finite differences after displacement',
-        'One master GSAP timeline: one unit, one screen height',
-      ],
-    },
-    tech: ['React', 'TypeScript', 'Three.js', 'GLSL', 'GSAP', 'ScrollTrigger', 'Lenis', 'Vite'],
-    media: [
-      media('void/entry', 'L’entrée de Void, la sphère de chrome', 'The Void entry and its chrome sphere'),
-      media('void/form', 'La forme suit la main', 'Form follows the hand'),
-      media('void/noise', 'L’étude de relief de bruit', 'The noise displacement study'),
-    ],
-    live: 'https://estebanbaigts.github.io/Void/',
-    repo: `${GH}/Void`,
-    mood: 'void',
-  },
-  {
     id: 'ocean',
     name: 'OCEAN: The Deep',
     kicker: { fr: 'Un documentaire interactif, rendu en temps réel', en: 'An interactive documentary, rendered in real time' },
     status: 'complete',
+    featured: true,
     statusNote: { fr: 'Quatre zones construites : Le Grand Bleu, Les Géants, Les Abysses, Les Orques', en: 'Four zones built: the Great Blue, the Giants, the Abyss, the Orcas' },
     summary: {
-      fr: 'On descend sous la houle et l’on nage auprès de baleines bleues, de baleines à bosse, d’un grand cachalot et d’orques, en français et en anglais. Un film d’ouverture, quatre modes de caméra, une fiche espèce avec ses sources scientifiques.',
-      en: 'You dive under the swell and swim alongside blue whales, humpbacks, a great sperm whale and orcas, in French and English. An opening film, four camera modes, a species sheet with its scientific sources.',
+      fr: 'Un film documentaire interactif, rendu en temps réel dans le navigateur : on descend sous la houle et l’on nage auprès de baleines bleues, de baleines à bosse, d’un grand cachalot et d’orques, en français et en anglais.',
+      en: 'An interactive documentary film, rendered in real time in the browser: you dive under the swell and swim alongside blue whales, humpbacks, a great sperm whale and orcas, in French and English.',
     },
-    highlights: {
+    concept: {
+      fr: 'Filmer l’océan comme un documentaire animalier, mais en temps réel : la caméra observe, elle ne démontre pas. Quatre zones, chacune avec son intention : l’immensité du Grand Bleu, la proximité des Géants, le mystère des Abysses, la coordination des Orques.',
+      en: 'Filming the ocean like a wildlife documentary, but in real time: the camera observes, it does not explain. Four zones, each with its intent: the vastness of the Great Blue, the closeness of the Giants, the mystery of the Abyss, the coordination of the Orcas.',
+    },
+    experience: {
+      fr: 'Un film d’ouverture de 27 secondes, puis quatre modes de caméra : cinéma, suivi, observation, exploration à la nage. Une météo au choix, une fiche espèce avec ses sources scientifiques, et un son tiré d’enregistrements réels, jamais lancé sans action du visiteur.',
+      en: 'A 27-second opening film, then four camera modes: cinema, follow, observe, swim. Weather of your choice, a species sheet with its scientific sources, and sound from real recordings, never started without the visitor’s action.',
+    },
+    challenges: {
       fr: [
-        'Océan simulé sur le GPU : spectre de vagues et transformée de Fourier, écume, caustiques, rayons de lumière',
-        'Vues mi-dessus mi-dessous à la ligne d’eau, souffles, sondages et éclaboussures',
+        'Océan simulé sur le GPU : spectre de vagues, transformée de Fourier inverse, écume persistante, caustiques et rayons de lumière',
+        'Ligne d’eau calculée pour chaque pixel : vues mi-dessus mi-dessous, fenêtre de Snell, surface transparente',
+        'Nage des baleines calculée par sommet dans le shader ; souffles, sondages et éclaboussures déclenchés par des sondes sur la peau',
         'Abysses de 180 à 700 m : faune bioluminescente générée par le code',
-        'Chaque zone n’est téléchargée qu’à sa première visite',
+        'Résolution réduite sous 53 images par seconde, et chaque zone téléchargée seulement à sa première visite',
       ],
       en: [
-        'Ocean simulated on the GPU: wave spectrum and Fourier transform, foam, caustics, light shafts',
-        'Half-above, half-below views at the waterline, blows, dives and splashes',
+        'Ocean simulated on the GPU: wave spectrum, inverse Fourier transform, persistent foam, caustics and light shafts',
+        'Waterline computed for every pixel: half-above, half-below views, Snell’s window, a see-through surface',
+        'Whale swimming computed per vertex in the shader; blows, dives and splashes triggered by probes on the skin',
         'The Abyss from 180 to 700 m: bioluminescent life generated in code',
-        'Each zone is only downloaded on its first visit',
+        'Resolution lowered under 53 frames per second, and each zone only downloaded on its first visit',
+      ],
+    },
+    choices: {
+      fr: [
+        'Une seule horloge : les poses des animaux sont des fonctions pures du temps, que la caméra anticipe et que les tests vérifient',
+        'Un seul milieu optique, partagé par tout ce qui est dessiné : couleur de l’eau, absorption, caustiques',
+        'Une scène n’est ouverte que lorsque la précédente est validée visuellement',
+        'Modèles de baleines sous licence Creative Commons, retravaillés pour le projet ; les limites sont écrites dans le dépôt',
+      ],
+      en: [
+        'A single clock: the animals’ poses are pure functions of time, which the camera anticipates and the tests check',
+        'A single optical medium, shared by everything drawn: water colour, absorption, caustics',
+        'A scene only opens once the previous one is visually approved',
+        'Whale models under Creative Commons licences, reworked for the project; the limits are written in the repository',
       ],
     },
     tech: ['React', 'TypeScript', 'Three.js', 'React Three Fiber', 'Drei', 'GLSL', 'GSAP', 'Zustand', 'Vite', 'Vitest'],
@@ -180,9 +117,168 @@ export const EXPERIMENTS: Project[] = [
     repo: `${GH}/OCEAN-THE-DEEP`,
     mood: 'ocean',
   },
+  {
+    id: 'summit',
+    name: 'Summit',
+    kicker: { fr: 'The World Above : douze sommets en relief réel', en: 'The World Above: twelve summits in real relief' },
+    status: 'in-progress',
+    statusNote: { fr: 'Phase 1 : l’Everest est complet, les onze autres sommets sont en aperçu', en: 'Phase 1: Everest is complete, the other eleven summits are previews' },
+    summary: {
+      fr: 'Une expérience WebGL d’exploration des grands sommets, construite sur de vraies données d’élévation. Un globe 3D mène à douze montagnes ; sur l’Everest, on suit la voie du col Sud en onze étapes, avec un mode ascension et une météo simulée ou en direct.',
+      en: 'A WebGL journey across the great summits, built on real elevation data. A 3D globe leads to twelve mountains; on Everest you follow the South Col route in eleven stages, with an ascent mode and simulated or live weather.',
+    },
+    concept: {
+      fr: 'Explorer douze grands sommets à partir de leur vrai relief : un globe pour choisir, puis la montagne elle-même, reconstruite depuis des données d’élévation à l’échelle verticale réelle.',
+      en: 'Exploring twelve great summits from their real relief: a globe to choose, then the mountain itself, rebuilt from elevation data at true vertical scale.',
+    },
+    experience: {
+      fr: 'Un globe 3D, ses douze marqueurs et une plongée cinématique ; un catalogue filtrable ; puis l’Everest au complet : la voie du col Sud en onze étapes, un mode ascension, un curseur d’altitude et une météo simulée ou en direct.',
+      en: 'A 3D globe, its twelve markers and a cinematic dive; a filterable catalogue; then Everest in full: the South Col route in eleven stages, an ascent mode, an altitude slider and simulated or live weather.',
+    },
+    challenges: {
+      fr: [
+        'Relief reconstruit depuis les AWS Terrain Tiles, en 64 blocs à quatre niveaux de détail',
+        'Itinéraire tracé par A* sur le terrain entre des points aux coordonnées documentées, altitudes calibrées',
+        'Lumière, ciel, brouillard, vent et neige recalculés à chaque image selon l’altitude, la météo et le soleil',
+        'Résolution de rendu ajustée en continu selon le fps mesuré',
+      ],
+      en: [
+        'Relief rebuilt from AWS Terrain Tiles, in 64 blocks with four levels of detail',
+        'Route traced by A* over the terrain between points with documented coordinates, altitudes calibrated',
+        'Light, sky, fog, wind and snow recomputed every frame from altitude, weather and sun',
+        'Render resolution adjusted continuously from the measured fps',
+      ],
+    },
+    choices: {
+      fr: [
+        'Chaque donnée porte sa provenance : documentée, approximative, calculée, simulée ou en direct',
+        'La météo en direct, via Open-Meteo, est toujours étiquetée comme telle',
+        'Les limites sont affichées : sommets lissés par le modèle de terrain, onze sommets encore sans itinéraire',
+      ],
+      en: [
+        'Every piece of data carries its source: documented, approximate, computed, simulated or live',
+        'Live weather, from Open-Meteo, is always labelled as such',
+        'The limits are shown: peaks smoothed by the terrain model, eleven summits without a route yet',
+      ],
+    },
+    tech: ['React', 'TypeScript', 'Three.js', 'React Three Fiber', 'GLSL', 'GSAP', 'Lenis', 'Zustand', 'Vite'],
+    media: [
+      media('summit/globe', 'Le globe de Summit et ses douze sommets', 'The Summit globe and its twelve summits'),
+      media('summit/everest', 'L’Everest en relief, avec l’itinéraire et la météo', 'Everest in relief, with the route and the weather'),
+    ],
+    live: 'https://estebanbaigts.github.io/Summit/',
+    repo: `${GH}/Summit`,
+    mood: 'summit',
+  },
+  {
+    id: 'void',
+    name: 'Void',
+    kicker: { fr: 'Chrome liquide et shaders écrits à la main', en: 'Liquid chrome and hand-written shaders' },
+    status: 'complete',
+    summary: {
+      fr: 'L’expérience d’un studio de creative coding fictif : une sphère de chrome liquide, des shaders GLSL écrits à la main et une narration entièrement pilotée par le scroll, avec cinq études : distorsion liquide, sphère chromée, champ de particules, relief de bruit et géométrie qui se transforme.',
+      en: 'The experience of a fictional creative coding studio: a liquid chrome sphere, hand-written GLSL shaders and a story driven entirely by the scroll, with five studies: liquid distortion, chrome sphere, particle field, noise relief and morphing geometry.',
+    },
+    concept: {
+      fr: 'L’expérience d’un studio de creative coding fictif : une sphère de chrome liquide, et une narration entièrement pilotée par le scroll, de l’entrée jusqu’au contact.',
+      en: 'The experience of a fictional creative coding studio: a liquid chrome sphere, and a story driven entirely by the scroll, from the entry to the contact.',
+    },
+    experience: {
+      fr: 'L’objet suit la main et passe de la sphère au cube puis à l’octaèdre. Cinq études de shaders se succèdent, une par écran : distorsion liquide, sphère chromée, champ de particules, relief de bruit, géométrie qui se transforme. Chacune répond au curseur et au clic.',
+      en: 'The object follows the hand and moves from sphere to cube to octahedron. Five shader studies follow one another, one per screen: liquid distortion, chrome sphere, particle field, noise relief, morphing geometry. Each one answers the cursor and the click.',
+    },
+    challenges: {
+      fr: [
+        'Morphing entre quatre formes analytiques, bruit avec domain warping, ondes de clic propagées sur la sphère',
+        'Normales recalculées par différences finies après déformation',
+        'Reflets d’un studio photo 100 % procédural, sans image HDR',
+        'Des dizaines de milliers de particules portées par un champ de bruit',
+      ],
+      en: [
+        'Morphing between four analytic shapes, domain-warped noise, click ripples travelling over the sphere',
+        'Normals recomputed by finite differences after displacement',
+        'Reflections of a fully procedural photo studio, no HDR image',
+        'Tens of thousands of particles carried by a noise field',
+      ],
+    },
+    choices: {
+      fr: [
+        'Une seule timeline GSAP maîtresse : une unité, une hauteur d’écran, reconstruite sans dérive au redimensionnement',
+        'GSAP anime des nombres, jamais Three.js directement ; React ne se re-rend jamais à chaque image',
+        'Avec « réduire les animations » : pas d’intro chorégraphiée, pas de scroll fluide',
+      ],
+      en: [
+        'One master GSAP timeline: one unit, one screen height, rebuilt without drift on resize',
+        'GSAP animates numbers, never Three.js directly; React never re-renders every frame',
+        'With “reduce motion”: no choreographed intro, no smooth scroll',
+      ],
+    },
+    tech: ['React', 'TypeScript', 'Three.js', 'GLSL', 'GSAP', 'ScrollTrigger', 'Lenis', 'Vite'],
+    media: [
+      media('void/entry', 'L’entrée de Void, la sphère de chrome', 'The Void entry and its chrome sphere'),
+      media('void/form', 'La forme suit la main', 'Form follows the hand'),
+      media('void/noise', 'L’étude de relief de bruit', 'The noise displacement study'),
+    ],
+    live: 'https://estebanbaigts.github.io/Void/',
+    repo: `${GH}/Void`,
+    mood: 'void',
+  },
+  {
+    id: 'automata',
+    name: 'Automata',
+    kicker: { fr: 'Une machine imaginaire, pièce par pièce', en: 'An imaginary machine, part by part' },
+    status: 'complete',
+    summary: {
+      fr: 'Le site d’une machine futuriste qu’on regarde démarrer, qu’on fait tourner et qu’on démonte au scroll : 34 pièces en vue éclatée, huit sous-ensembles à inspecter et un flux d’énergie en particules. Tout est modélisé par le code, sans aucun fichier 3D.',
+      en: 'The site of a futuristic machine you watch boot up, spin and take apart as you scroll: 34 parts in an exploded view, eight sub-assemblies to inspect and an energy flow of particles. Everything is modelled in code, without a single 3D file.',
+    },
+    concept: {
+      fr: 'Le site vitrine d’une machine imaginaire, raconté en cinq chapitres : on la regarde démarrer, on la fait tourner, on la démonte, on inspecte ses composants, on suit l’énergie qui la traverse.',
+      en: 'The showcase site of an imaginary machine, told in five chapters: you watch it boot up, spin it, take it apart, inspect its components and follow the energy running through it.',
+    },
+    experience: {
+      fr: 'Au scroll, 34 pièces s’écartent chacune sur sa propre trajectoire, avec des étiquettes qui ne se chevauchent pas. Huit sous-ensembles se sélectionnent d’un clic : la caméra vole vers la pièce et sa fiche technique s’affiche. Le carter devient enfin transparent sur le flux d’énergie.',
+      en: 'As you scroll, 34 parts move apart, each on its own path, with labels that never overlap. Eight sub-assemblies can be picked with a click: the camera flies to the part and its spec sheet appears. Finally the casing turns transparent over the energy flow.',
+    },
+    challenges: {
+      fr: [
+        'Tout est modélisé par le code, sans aucun fichier 3D',
+        'Couronne de 36 dents et satellites de 18 dents calés pour s’engrener réellement',
+        'Bloom sélectif : seuls les éléments émissifs brillent, le métal reste net',
+        'Résolution adaptative sous 52 images par seconde, particules sur trajets précalculés',
+      ],
+      en: [
+        'Everything is modelled in code, without a single 3D file',
+        'A 36-tooth ring gear and 18-tooth planets phased to really mesh',
+        'Selective bloom: only emissive parts glow, the metal stays crisp',
+        'Adaptive resolution under 52 frames per second, particles on precomputed paths',
+      ],
+    },
+    choices: {
+      fr: [
+        'GSAP anime un état simple que la boucle de rendu lit : une transition interrompue ne casse rien',
+        'Aucune étape de build : modules ES chargés par une import map',
+        'Avec « réduire les animations », la séquence de démarrage est sautée',
+      ],
+      en: [
+        'GSAP animates a plain state that the render loop reads: an interrupted transition breaks nothing',
+        'No build step: ES modules loaded through an import map',
+        'With “reduce motion”, the boot sequence is skipped',
+      ],
+    },
+    tech: ['JavaScript', 'Three.js', 'GSAP', 'ScrollTrigger', 'Canvas 2D'],
+    media: [
+      media('automata/start', 'Le démarrage de la machine Automata', 'The Automata machine booting up'),
+      media('automata/exploded', 'La vue éclatée et ses étiquettes', 'The exploded view and its labels'),
+      media('automata/system', 'Le carter transparent et le flux d’énergie', 'The see-through casing and the energy flow'),
+    ],
+    live: 'https://estebanbaigts.github.io/Automata/',
+    repo: `${GH}/Automata`,
+    mood: 'automata',
+  },
 ];
 
-export interface Product extends Omit<Project, 'highlights'> {
+export interface Product extends Omit<Project, 'concept' | 'experience' | 'challenges' | 'choices'> {
   problem: Localized;
   concept: Localized;
   features: Localized<string[]>;
