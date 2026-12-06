@@ -15,6 +15,22 @@ export function centreTime(chapter: HTMLElement, el: HTMLElement) {
   return (top + el.offsetHeight / 2) / vh - 50;
 }
 
+/** On a phone a project panel is pinned low on the screen while its world is shown (see sections.css). */
+export const pinsPanels = () => window.matchMedia('(max-width: 760px)').matches;
+
+/**
+ * When a pinned panel settles and when it starts to leave, in the chapter's
+ * timeline (vh). It rises with the top of its block's content, holds at `bottom` from
+ * the foot of the screen, then leaves with the bottom of its block.
+ */
+function pinTimes(chapter: HTMLElement, block: HTMLElement, panel: HTMLElement) {
+  const vh = window.innerHeight / 100;
+  const top = (block.getBoundingClientRect().top - chapter.getBoundingClientRect().top + parseFloat(getComputedStyle(block).paddingTop)) / vh;
+  const gap = parseFloat(getComputedStyle(panel).bottom) / vh || 0;
+  const height = panel.offsetHeight / vh;
+  return { settle: top - (100 - gap - height), leave: top + block.offsetHeight / vh - 100 };
+}
+
 /**
  * Flies the camera from stop to stop. The camera arrives a little before a
  * block reaches the middle of the screen, holds while it is read, then
@@ -22,12 +38,24 @@ export function centreTime(chapter: HTMLElement, el: HTMLElement) {
  */
 export function travel(tl: gsap.core.Timeline, chapter: HTMLElement, stops: Stop[], from = 0, hold = 18) {
   let t = from;
+  const pinned = pinsPanels();
   for (const stop of stops) {
-    const centre = centreTime(chapter, stop.el);
-    // Tall blocks (products) keep the camera still for as long as they are read.
     const panel = (stop.el.firstElementChild as HTMLElement | null) ?? stop.el;
-    const stay = Math.max(hold, (panel.offsetHeight * 100) / window.innerHeight / 2 - 30);
-    const arrive = Math.max(t + 1, centre - stay);
+    let arrive: number;
+    let end: number;
+    if (pinned && stop.el.classList.contains('project')) {
+      // The flight to this world fills exactly the time its panel takes to
+      // rise into place, and the camera holds while the panel is pinned.
+      const { settle, leave } = pinTimes(chapter, stop.el, panel);
+      arrive = Math.max(t + 1, settle);
+      end = Math.max(arrive + 1, leave);
+    } else {
+      const centre = centreTime(chapter, stop.el);
+      // Tall blocks (products) keep the camera still for as long as they are read.
+      const stay = Math.max(hold, (panel.offsetHeight * 100) / window.innerHeight / 2 - 30);
+      arrive = Math.max(t + 1, centre - stay);
+      end = centre + stay;
+    }
     const duration = arrive - t;
     const { cam, look, frame, fov } = stop.station;
     tl.to(rig.cam, { ...cam, duration, ease: 'power2.inOut' }, t);
@@ -37,8 +65,8 @@ export function travel(tl: gsap.core.Timeline, chapter: HTMLElement, stops: Stop
     // A slow dolly while the block is read, so the scene never freezes.
     const dx = look.x - cam.x, dy = look.y - cam.y, dz = look.z - cam.z;
     const k = Math.min(1.6 / Math.hypot(dx, dy, dz), 0.2);
-    tl.to(rig.cam, { x: cam.x + dx * k, y: cam.y + dy * k, z: cam.z + dz * k, duration: centre + stay - arrive, ease: 'none' }, arrive);
-    t = centre + stay;
+    tl.to(rig.cam, { x: cam.x + dx * k, y: cam.y + dy * k, z: cam.z + dz * k, duration: end - arrive, ease: 'none' }, arrive);
+    t = end;
   }
   return t;
 }
@@ -51,7 +79,10 @@ export function reveal(tl: gsap.core.Timeline, chapter: HTMLElement, root: Paren
   if (reducedMotion) return;
   const vh = window.innerHeight / 100;
   const chapterTop = chapter.getBoundingClientRect().top;
+  const pinned = pinsPanels();
   root.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+    // A pinned panel arrives with its world: no fade that would lag behind.
+    if (pinned && el.closest('.project__panel')) return;
     // Time at which the element's top reaches 88 % of the screen height.
     const start = Math.max(0, (el.getBoundingClientRect().top - chapterTop) / vh - 88);
     tl.fromTo(el, { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 24, ease: 'power2.out' }, start);

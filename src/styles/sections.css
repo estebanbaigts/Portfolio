@@ -1340,11 +1340,19 @@ html[data-tone='dark'] .rail {
 
 @media (max-width: 760px) {
   /* The world takes the screen; the panel sits low, head and summary only. */
+  /* The panel is pinned low while its world is shown: it rises with its
+     block, holds, then leaves with it (the camera timing reads these). */
   .project {
-    min-height: calc(100 * var(--vh));
+    min-height: calc(160 * var(--vh));
     align-items: flex-end;
+    /* The previous panel is gone by the time this one settles. */
     padding-top: calc(40 * var(--vh));
     padding-bottom: calc(7 * var(--vh));
+  }
+
+  .project .project__panel {
+    position: sticky;
+    bottom: calc(7 * var(--vh));
   }
 
   .project__panel .project__more,

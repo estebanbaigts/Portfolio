@@ -47,7 +47,8 @@ export function CameraController({ parallax = 1 }: { parallax?: number }) {
     v.target.y += rig.pointer.y * 0.4 * parallax - opening * 1.2;
     v.target.z += opening * OPENING_DEPTH;
 
-    const k = 2.6;
+    // A little quicker on phones, where the world must keep up with its pinned panel.
+    const k = 2.6 + 1.2 * narrow;
     v.pos.set(damp(v.pos.x, v.target.x, k, dt), damp(v.pos.y, v.target.y, k, dt), damp(v.pos.z, v.target.z, k, dt));
     v.look.set(damp(v.look.x, v.lookTarget.x, k, dt), damp(v.look.y, v.lookTarget.y, k, dt), damp(v.look.z, v.lookTarget.z, k, dt));
 
