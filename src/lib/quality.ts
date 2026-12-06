@@ -15,12 +15,14 @@ export interface QualitySettings {
   puffs: number;
   /** Resolution of the cloud pass, as a fraction of the CSS size of the screen. */
   cloudScale: number;
+  /** Max sphere-tracing steps for the name. */
+  titleSteps: number;
 }
 
 const SETTINGS: Record<QualityTier, QualitySettings> = {
-  high: { tier: 'high', maxDpr: 1.75, minDpr: 1, cloudSteps: 80, lightSteps: 4, titleStep: 0.07, noiseSize: 64, particles: 2400, puffs: 14, cloudScale: 0.6 },
-  medium: { tier: 'medium', maxDpr: 1.25, minDpr: 0.75, cloudSteps: 56, lightSteps: 3, titleStep: 0.1, noiseSize: 64, particles: 1200, puffs: 10, cloudScale: 0.5 },
-  low: { tier: 'low', maxDpr: 1, minDpr: 0.6, cloudSteps: 32, lightSteps: 2, titleStep: 0.15, noiseSize: 48, particles: 500, puffs: 6, cloudScale: 0.4 },
+  high: { tier: 'high', maxDpr: 1.75, minDpr: 1, cloudSteps: 80, lightSteps: 4, titleStep: 0.07, noiseSize: 64, particles: 2400, puffs: 14, cloudScale: 0.6, titleSteps: 170 },
+  medium: { tier: 'medium', maxDpr: 1.25, minDpr: 0.75, cloudSteps: 56, lightSteps: 3, titleStep: 0.1, noiseSize: 64, particles: 1200, puffs: 10, cloudScale: 0.5, titleSteps: 170 },
+  low: { tier: 'low', maxDpr: 1, minDpr: 0.6, cloudSteps: 32, lightSteps: 2, titleStep: 0.15, noiseSize: 48, particles: 500, puffs: 6, cloudScale: 0.4, titleSteps: 90 },
 };
 
 export function supportsWebGL2() {
@@ -42,7 +44,11 @@ export function detectQuality(): QualitySettings {
   const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
   const cores = navigator.hardwareConcurrency ?? 8;
 
-  if (small || memory <= 3 || cores <= 4) return SETTINGS.low;
+  // Phones: light clouds, but a sharp image. Their screens have 2 to 3 pixels
+  // per point; drawn at 1 or less, the name and the edges turn to blocks.
+  // The clouds have their own resolution (cloudScale) and do not follow this.
+  if (small) return { ...SETTINGS.low, maxDpr: 2, minDpr: 1.25, titleSteps: 150 };
+  if (memory <= 3 || cores <= 4) return SETTINGS.low;
   if (coarse || memory <= 4 || window.innerWidth < 1100) return SETTINGS.medium;
   return SETTINGS.high;
 }

@@ -14,6 +14,7 @@ import {
   WebGLRenderTarget,
   type Mesh,
 } from 'three';
+import { precompile } from './precompile';
 
 const quad = new PlaneGeometry(2, 2);
 
@@ -69,6 +70,11 @@ export function CloudPass({ scale, children }: { scale: number; children: ReactN
   }, []);
 
   useEffect(() => () => target.dispose(), [target]);
+
+  const camera = useThree((s) => s.camera);
+  useEffect(() => {
+    precompile(gl, scene, camera);
+  }, [gl, scene, camera]);
 
   const tmp = useMemo(() => ({ clear: new Color(), size: new Vector2() }), []);
 

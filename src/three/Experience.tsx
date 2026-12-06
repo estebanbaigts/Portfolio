@@ -15,20 +15,28 @@ import { ProjectShowcase } from './ProjectShowcase';
 import { SeaOfClouds } from './SeaOfClouds';
 import { Surroundings } from './Surroundings';
 import { getAssets } from './assets';
+import { precompile } from './precompile';
 import { sharedUniforms } from './uniforms';
 
-/** Compiles every shader up front, then reports ready once frames are flowing. */
+/**
+ * Compiles every shader up front, the hidden worlds included, then reports
+ * ready once they are compiled and frames are flowing.
+ */
 function WarmUp() {
   const { gl, scene, camera } = useThree();
   const frames = useRef(0);
+  const compiled = useRef(false);
   const markLoaded = useApp((s) => s.markLoaded);
   const setPhase = useApp((s) => s.setPhase);
 
   useEffect(() => {
-    gl.compile(scene, camera);
+    precompile(gl, scene, camera).then(() => {
+      compiled.current = true;
+    });
   }, [gl, scene, camera]);
 
   useFrame(() => {
+    if (!compiled.current) return;
     frames.current += 1;
     if (frames.current === 3) {
       markLoaded('shaders');

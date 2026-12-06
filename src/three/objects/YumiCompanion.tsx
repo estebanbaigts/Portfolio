@@ -2,6 +2,7 @@ import { useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { MeshStandardMaterial, Vector3, type Group, type PerspectiveCamera } from 'three';
 import { smoothstep } from '../../lib/math';
+import { rig } from '../../state/rig';
 import { yumiScreen } from '../../state/yumi';
 
 const MODULES = 9;
@@ -26,7 +27,9 @@ export function YumiCompanion() {
     if (!anchor.current) return;
     anchor.current.getWorldPosition(tmp.p);
     const distance = tmp.d.copy(tmp.p).sub(camera.position).length();
-    const dz = camera.position.z - tmp.p.z;
+    // From the scroll station, not the camera: on a narrow screen the camera
+    // pulls back and would stay outside his range at his own stop.
+    const dz = rig.cam.z - tmp.p.z;
     tmp.p.project(camera);
     const inFront = tmp.p.z < 1;
     yumiScreen.x = (tmp.p.x * 0.5 + 0.5) * size.width;
