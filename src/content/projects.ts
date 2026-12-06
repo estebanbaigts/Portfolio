@@ -6,12 +6,13 @@ import type { Localized } from '../i18n';
  * figures, no features the code does not have.
  */
 
-export type ProjectStatus = 'complete' | 'in-progress' | 'alpha' | 'prototype' | 'utility';
+export type ProjectStatus = 'complete' | 'in-progress' | 'alpha' | 'beta' | 'prototype' | 'utility';
 
 export const STATUS_LABEL: Record<ProjectStatus, Localized> = {
   complete: { fr: 'Expérimentation aboutie', en: 'Completed experiment' },
   'in-progress': { fr: 'En développement', en: 'In development' },
   alpha: { fr: 'Alpha publique', en: 'Public alpha' },
+  beta: { fr: 'Bêta publique', en: 'Public beta' },
   prototype: { fr: 'Prototype', en: 'Prototype' },
   utility: { fr: 'Outil', en: 'Utility' },
 };
@@ -197,8 +198,11 @@ export const PRODUCTS: Product[] = [
     id: 'yumi',
     name: 'Yumi',
     kicker: { fr: 'La petite IA de l’encoche, qui demande avant d’agir', en: 'The little AI in your notch that asks before it acts' },
-    status: 'alpha',
-    statusNote: { fr: '0.1.0-alpha.9 · macOS 15 et plus · gratuit et open source', en: '0.1.0-alpha.9 · macOS 15 or later · free and open source' },
+    status: 'beta',
+    statusNote: {
+      fr: '0.1.0-beta.1, « Une nouvelle île » · macOS 15 et plus · signée et notarisée par Apple · gratuite et open source',
+      en: '0.1.0-beta.1, “A new island” · macOS 15 or later · signed and notarized by Apple · free and open source',
+    },
     summary: {
       fr: 'Un compagnon qui vit dans l’encoche du Mac et fait de petites actions réelles à votre place, en montrant exactement ce qui va changer.',
       en: 'A companion living in the Mac notch that does small, real things for you, showing exactly what will change.',
@@ -208,23 +212,25 @@ export const PRODUCTS: Product[] = [
       en: 'AI assistants answer, but letting them act on your machine takes trust. The goal: an assistant that really acts, and never behind your back.',
     },
     concept: {
-      fr: 'On demande en langage courant, dans l’encoche. Yumi propose un plan, affiche le rappel, l’événement ou le fichier exact, attend un clic, puis vérifie que le résultat existe vraiment. L’île s’ouvre sur Yumi entouré de ses modules ; sur iPhone, il devient un compagnon de poche à élever.',
-      en: 'You ask in plain words, in the notch. Yumi proposes a plan, shows the exact reminder, event or file, waits for a click, then checks the result really exists. The island opens on Yumi surrounded by his modules; on iPhone he becomes a pocket companion to raise.',
+      fr: 'On demande en langage courant, dans l’encoche. Yumi propose un plan, affiche le rappel, l’événement ou le fichier exact, attend un clic, puis vérifie que le résultat existe vraiment. La bêta repense toute l’île : Yumi au centre, les modules en cercle autour de lui, une page claire par module.',
+      en: 'You ask in plain words, in the notch. Yumi proposes a plan, shows the exact reminder, event or file, waits for a click, then checks the result really exists. The beta redesigns the whole island: Yumi in the middle, the modules in a circle around him, one clear page per module.',
     },
     features: {
       fr: [
+        'Un premier lancement qui demande ce que vous faites surtout sur votre Mac, et ne montre que les modules utiles',
+        'Chaque demande d’un agent de code expliquée en clair : ce qu’elle change et si elle se défait, la commande en dessous',
+        'Page Agents : qui travaille où, sur quoi et avec quel modèle (Claude Code, Codex, Gemini CLI, Antigravity, Kiro)',
+        'Demande à voix haute : Yumi regarde l’écran, montre du doigt, cherche sur le web si besoin et répond avec sa voix',
         'Rappels, événements, notes, fichiers texte et tâches Notion, avec approbation puis vérification',
-        'Sessions Claude Code dans l’encoche : tâche en cours, progression, et réponses aux demandes de permission',
-        'Modules : Agenda, Notes, Focus, Musique, Météo, GitHub, Notion, Mail, temps d’écran',
-        'Moteurs au choix : modèle Apple sur l’appareil, mode simple sans IA, Claude Code, Anthropic, OpenAI, Gemini ou Ollama',
-        'Sur iPhone : besoins à entretenir, une anecdote par jour, mini-jeux et widgets',
+        'Modules : météo, agenda, musique, GitHub presque en direct, Focus, notes, mail, temps d’écran',
       ],
       en: [
+        'A first launch that asks what you mostly do on your Mac, and only shows the modules you need',
+        'Every coding agent request explained in plain words: what it changes and whether it can be undone, the command below',
+        'Agents page: who works where, on what and with which model (Claude Code, Codex, Gemini CLI, Antigravity, Kiro)',
+        'Ask out loud: Yumi looks at the screen, points, searches the web if needed and answers in his own voice',
         'Reminders, events, notes, text files and Notion tasks, approved first then verified',
-        'Claude Code sessions in the notch: current task, progress, and answers to permission requests',
-        'Modules: Agenda, Notes, Focus, Music, Weather, GitHub, Notion, Mail, screen time',
-        'Engines to choose from: Apple’s on-device model, a simple mode with no AI, Claude Code, Anthropic, OpenAI, Gemini or Ollama',
-        'On iPhone: needs to look after, a fact a day, mini-games and widgets',
+        'Modules: weather, calendar, music, GitHub almost live, Focus, notes, mail, screen time',
       ],
     },
     architecture: {
@@ -233,26 +239,42 @@ export const PRODUCTS: Product[] = [
     },
     choices: {
       fr: [
-        'Rien ne change sans clic ; écrire vers un service extérieur est demandé à chaque fois',
-        'Aucun compte, aucune télémétrie, aucun serveur du projet',
+        'Rien ne change sans clic. Seule exception, désactivée par défaut : ce qui ne change rien (lire, regarder git, lancer les tests)',
+        'Supprimer, pousser, installer, aller sur Internet ou sudo attendent toujours un clic',
+        'Traitement local d’abord ; aucun compte, aucune télémétrie',
         'Le personnage est dessiné en code',
       ],
       en: [
-        'Nothing changes without a click; writing to an outside service is asked every time',
-        'No account, no telemetry, no server of the project',
+        'Nothing changes without a click. The one exception, off by default: what changes nothing (reading, looking at git, running tests)',
+        'Deleting, pushing, installing, reaching the Internet or sudo always wait for a click',
+        'Local processing first; no account, no telemetry',
         'The character is drawn in code',
+      ],
+    },
+    limits: {
+      fr: [
+        '« Toujours autoriser » n’a été vérifié qu’avec Claude Code',
+        'Gemini CLI n’a pas de hook d’accord : les accords restent dans le terminal',
+        'Avec Ghostty, Warp, kitty, WezTerm et tmux, le bouton ouvre l’application mais pas encore le bon onglet',
+        'L’app iPhone n’est pas encore sortie : elle arrive en TestFlight',
+      ],
+      en: [
+        '“Always allow” has only been checked with Claude Code',
+        'Gemini CLI has no permission hook: approvals stay in the terminal',
+        'With Ghostty, Warp, kitty, WezTerm and tmux, the button opens the app but not the right tab yet',
+        'The iPhone app is not out yet: it is coming on TestFlight',
       ],
     },
     tech: ['Swift 6', 'SwiftUI', 'AppKit', 'Swift Testing', 'XcodeGen', 'GitHub Actions', 'Remotion'],
     media: [
       media('yumi/island', 'L’île ouverte sous l’encoche : Yumi au centre, ses modules autour', 'The island open under the notch: Yumi in the middle, his modules around him', 1500 / 770),
       media('yumi/permission', 'Yumi demande avant de laisser Claude Code lancer une commande', 'Yumi asks before letting Claude Code run a command', 960 / 266),
-      media('yumi/iphone', 'Yumi sur iPhone : accueil, anecdote du jour, jeux et widgets', 'Yumi on iPhone: home, fact of the day, games and widgets', 1600 / 661),
+      media('yumi/iphone', 'L’app iPhone en préparation : accueil, anecdote du jour, jeux et widgets', 'The iPhone app in the works: home, fact of the day, games and widgets', 1600 / 661),
       media('yumi/agents', 'La page Agents et les sessions Claude Code', 'The Agents page and the Claude Code sessions', 630 / 280),
     ],
     live: 'https://estebanbaigts.github.io/Yumi/',
     repo: `${GH}/Yumi`,
-    extraLinks: [{ label: { fr: 'Télécharger l’alpha', en: 'Download the alpha' }, href: `${GH}/Yumi/releases` }],
+    extraLinks: [{ label: { fr: 'Télécharger la bêta', en: 'Download the beta' }, href: `${GH}/Yumi/releases` }],
     mood: 'yumi',
   },
   {

@@ -383,7 +383,8 @@
 }
 
 .status--in-progress::before,
-.status--alpha::before {
+.status--alpha::before,
+.status--beta::before {
   background: #ffd37a;
 }
 
@@ -1204,4 +1205,207 @@ html[data-tone='dark'] .rail {
 .chapter--projects .chapter-head,
 .chapter--projects .project__panel {
   pointer-events: auto;
+}
+
+/* Phone reading: compact panels, the rest in a sheet ---------------------- */
+
+.project__actions,
+.gallery__notes-wrap .project__actions {
+  display: none;
+}
+
+.more-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: inherit;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.more-button::after {
+  content: '↑';
+  font-size: 13px;
+}
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  /* clip, not hidden: focusing the close button while the panel is still
+     rising must not scroll the dialog and leave the panel half off screen. */
+  overflow: clip;
+  padding: 0;
+  border: 0;
+  background: rgba(3, 8, 20, 0.45);
+  color: #fff;
+}
+
+.sheet::backdrop {
+  background: transparent;
+}
+
+.sheet[open] {
+  display: flex;
+  align-items: flex-end;
+  animation: sheet-fade 0.35s var(--ease-out);
+}
+
+.sheet__panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 88vh;
+  max-height: 88dvh;
+  min-height: 0;
+  background: rgba(8, 16, 36, 0.92);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  backdrop-filter: blur(24px) saturate(1.3);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 22px 22px 0 0;
+  transition: transform 0.35s var(--ease-out);
+  animation: sheet-rise 0.45s var(--ease-out);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.sheet__bar {
+  position: relative;
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 44px;
+  touch-action: none;
+}
+
+.sheet__grip {
+  width: 42px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.sheet__close {
+  position: absolute;
+  right: 12px;
+  top: 6px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: inherit;
+  font-size: 14px;
+}
+
+.sheet__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 var(--gutter) calc(28px + env(safe-area-inset-bottom));
+}
+
+.sheet [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.sheet__gallery .gallery__notes {
+  min-height: 0;
+  grid-template-columns: 1fr;
+  margin-top: 18px;
+}
+
+@keyframes sheet-rise {
+  from { transform: translateY(100%); }
+}
+
+@keyframes sheet-fade {
+  from { background: rgba(3, 8, 20, 0); }
+}
+
+@media (max-width: 760px) {
+  /* The world takes the screen; the panel sits low, head and summary only. */
+  .project {
+    min-height: calc(100 * var(--vh));
+    align-items: flex-end;
+    padding-top: calc(40 * var(--vh));
+    padding-bottom: calc(7 * var(--vh));
+  }
+
+  .project__panel .project__more,
+  .project__panel .project__head .project__note {
+    display: none;
+  }
+
+  .project__panel .project__summary {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 0;
+  }
+
+  .project__actions,
+  .gallery__notes-wrap .project__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 22px;
+    margin: 18px 0 0;
+  }
+
+  /* Web design: the plates in a strip you swipe, the notes in the sheet. */
+  .plates {
+    display: flex;
+    gap: 14px;
+    margin-left: calc(-1 * var(--gutter));
+    margin-right: calc(-1 * var(--gutter));
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .plates::-webkit-scrollbar {
+    display: none;
+  }
+
+  .plates .plate {
+    flex: 0 0 78vw;
+    scroll-snap-align: center;
+  }
+
+  .plates .plate img {
+    width: 100%;
+    max-height: calc(52 * var(--vh));
+    object-fit: cover;
+  }
+
+  .gallery__notes-wrap > .gallery__notes {
+    display: none;
+  }
+
+  .gallery__notes-wrap {
+    padding: calc(6 * var(--vh)) var(--gutter) calc(20 * var(--vh));
+  }
+}
+
+.sheet__gallery .gallery__notes {
+  padding: 0;
 }

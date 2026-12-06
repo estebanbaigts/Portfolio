@@ -15,9 +15,15 @@ export function playOpening(reducedMotion: boolean, onDone: () => void) {
   }
 
   lockScroll(true);
+  let locked = true;
+  const unlock = () => {
+    if (!locked) return;
+    locked = false;
+    lockScroll(false);
+  };
   const tl = gsap.timeline({
     onComplete: () => {
-      lockScroll(false);
+      unlock();
       onDone();
     },
   });
@@ -33,6 +39,6 @@ export function playOpening(reducedMotion: boolean, onDone: () => void) {
   return () => {
     events.forEach((e) => window.removeEventListener(e, hurry));
     tl.kill();
-    lockScroll(false);
+    unlock();
   };
 }

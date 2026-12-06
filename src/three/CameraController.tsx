@@ -7,6 +7,9 @@ import { rig } from '../state/rig';
 /** How far back the opening sequence starts, inside the cloud bank. */
 const OPENING_DEPTH = 30;
 
+/** Where a phone shows the object of a panelled station: 0.46 of the half-height above centre, so about 27 % down. */
+const LIFT = 0.46;
+
 /**
  * Eases the camera toward the station the scroll timelines put in `rig`.
  * Damping keeps it smooth whatever the scroll gesture; on narrow screens the
@@ -31,6 +34,15 @@ export function CameraController({ parallax = 1 }: { parallax?: number }) {
     const frame = rig.frame * smoothstep(0.95, 1.3, aspect);
     v.lookTarget.set(rig.look.x + frame, rig.look.y, rig.look.z);
     v.target.set(rig.cam.x + frame, rig.cam.y, rig.cam.z).sub(v.lookTarget).multiplyScalar(pullBack).add(v.lookTarget);
+    // On a phone the panel sits in the lower half: where a station has a
+    // panel beside it (a side framing), aim lower so the object rises into
+    // the upper half, its centre about a quarter down the screen.
+    const narrow = 1 - smoothstep(0.95, 1.3, aspect);
+    const panelled = smoothstep(0.5, 3, Math.abs(rig.frame));
+    if (narrow * panelled > 0) {
+      const reach = v.target.distanceTo(v.lookTarget);
+      v.lookTarget.y -= reach * Math.tan((camera.fov * Math.PI) / 360) * LIFT * narrow * panelled;
+    }
     v.target.x += rig.pointer.x * 0.7 * parallax;
     v.target.y += rig.pointer.y * 0.4 * parallax - opening * 1.2;
     v.target.z += opening * OPENING_DEPTH;

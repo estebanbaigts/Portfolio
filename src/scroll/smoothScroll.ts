@@ -22,9 +22,14 @@ export function startSmoothScroll(reducedMotion: boolean) {
   gsap.ticker.lagSmoothing(0);
 }
 
+let locks = 0;
+
+/** Counted, so a viewer opened from the sheet does not unlock the page under it. */
 export function lockScroll(locked: boolean) {
-  document.documentElement.classList.toggle('is-locked', locked);
-  if (locked) lenis?.stop();
+  locks = Math.max(0, locks + (locked ? 1 : -1));
+  const on = locks > 0;
+  document.documentElement.classList.toggle('is-locked', on);
+  if (on) lenis?.stop();
   else lenis?.start();
 }
 

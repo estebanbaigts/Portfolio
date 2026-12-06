@@ -1,12 +1,14 @@
 import { WEBDESIGN } from '../../content/site';
 import { useT } from '../../i18n';
 import { useLightbox } from '../../state/lightbox';
+import { useSheet } from '../../state/sheet';
 import { ChapterMark } from '../parts/ChapterMark';
 
 /** 05 — A digital exhibition of the Ilan Varo site: large plates, few words. */
 export function WebDesignSection() {
   const t = useT();
   const open = useLightbox((s) => s.open);
+  const openSheet = useSheet((s) => s.open);
   const media = WEBDESIGN.plates.map((p) => p.media);
 
   return (
@@ -49,23 +51,49 @@ export function WebDesignSection() {
         ))}
       </ol>
 
-      <dl className="gallery__notes" data-station="gallery-notes">
-        {WEBDESIGN.notes.map((n) => (
-          <div key={n.title.en} data-reveal>
-            <dt>{t(n.title)}</dt>
-            <dd>
-              {t(n.text)}
-              {n.swatches && (
-                <span className="swatches" aria-hidden>
-                  {n.swatches.map((c) => (
-                    <span key={c} style={{ background: c }} />
-                  ))}
-                </span>
-              )}
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <div className="gallery__notes-wrap" data-station="gallery-notes">
+        <GalleryNotes />
+        <p className="project__actions" data-reveal>
+          <button
+            type="button"
+            className="more-button"
+            onClick={() =>
+              openSheet(WEBDESIGN.name, () => (
+                <div className="sheet__gallery">
+                  <h3 className="project__name">{WEBDESIGN.name}</h3>
+                  <GalleryNotes />
+                </div>
+              ))
+            }
+          >
+            {t({ fr: 'Détails', en: 'Details' })}
+          </button>
+        </p>
+      </div>
     </section>
+  );
+}
+
+/** How the site was built: route, texture, type, palette, interaction. */
+function GalleryNotes() {
+  const t = useT();
+  return (
+    <dl className="gallery__notes">
+      {WEBDESIGN.notes.map((n) => (
+        <div key={n.title.en} data-reveal>
+          <dt>{t(n.title)}</dt>
+          <dd>
+            {t(n.text)}
+            {n.swatches && (
+              <span className="swatches" aria-hidden>
+                {n.swatches.map((c) => (
+                  <span key={c} style={{ background: c }} />
+                ))}
+              </span>
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }

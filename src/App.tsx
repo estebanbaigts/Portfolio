@@ -6,6 +6,7 @@ import { startSmoothScroll } from './scroll/smoothScroll';
 import { Chrome } from './ui/Chrome';
 import { Loader } from './ui/Loader';
 import { Lightbox } from './ui/parts/Lightbox';
+import { Sheet } from './ui/parts/Sheet';
 import { ProgressRail } from './ui/ProgressRail';
 import { YumiLive } from './ui/YumiLive';
 import { AboutSection } from './ui/sections/AboutSection';
@@ -75,6 +76,7 @@ export function App() {
         <ExpertiseSection />
         <ContactSection />
       </main>
+      <Sheet />
       <Lightbox />
       <ScrollSceneManager />
     </>
