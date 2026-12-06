@@ -242,6 +242,16 @@
   opacity: 0.75;
 }
 
+/* The projects that prove a practice, under what it covers. */
+.domain__proof {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--f-sans);
+  font-size: 13px;
+  letter-spacing: 0;
+  opacity: 0.85;
+}
+
 /* Experience, in the about chapter */
 
 .about__path {
@@ -330,7 +340,8 @@
   line-height: 1.55;
 }
 
-.project--product .project__panel {
+.project--product .project__panel,
+.project--feature .project__panel {
   width: min(760px, 52vw);
 }
 
@@ -372,6 +383,13 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+
+.project__flag {
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .status::before {
@@ -784,12 +802,51 @@
   padding-left: 0.4em;
 }
 
+.contact__invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px clamp(24px, 4vw, 56px);
+  margin-top: clamp(28px, 5vh, 56px);
+  color: #3b2216;
+}
+
+.contact__invite p {
+  max-width: 52ch;
+  margin: 0;
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.5;
+}
+
+/* The one call to action: a plain, warm pill, no landing-page button. */
+.contact__write {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border: 1px solid rgba(59, 34, 22, 0.55);
+  border-radius: 999px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+}
+
+.contact__write:hover,
+.contact__write:focus-visible {
+  background: #3b2216;
+  color: #fffaf2;
+}
+
 .contact__sign {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: end;
   gap: 24px clamp(24px, 5vw, 80px);
-  margin-top: clamp(40px, 8vh, 90px);
+  margin-top: clamp(28px, 5vh, 56px);
   padding-top: 24px;
   border-top: 1px solid rgba(255, 255, 255, 0.45);
   color: #3b2216;
@@ -1027,7 +1084,8 @@ html[data-tone='dark'] .rail {
     width: min(540px, 58vw);
   }
 
-  .project--product .project__panel {
+  .project--product .project__panel,
+  .project--feature .project__panel {
     width: min(680px, 66vw);
   }
 
@@ -1084,7 +1142,8 @@ html[data-tone='dark'] .rail {
   }
 
   .project__panel,
-  .project--product .project__panel {
+  .project--product .project__panel,
+  .project--feature .project__panel {
     width: 100%;
   }
 

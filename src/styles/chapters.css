@@ -87,8 +87,8 @@
   transform: translate(-100%, -50%);
   text-align: right;
   font-family: var(--f-display);
-  font-size: clamp(18px, 1.9vw, 30px);
-  line-height: 1.05;
+  font-size: clamp(17px, 1.6vw, 27px);
+  line-height: 1.08;
   white-space: nowrap;
 }
 
@@ -146,6 +146,17 @@
     text-align: left;
     font-size: 17px;
     white-space: nowrap;
+  }
+
+  .scroll-badge {
+    width: 80px;
+  }
+
+  /* Both titles share the width of the first line. */
+  .anchor--role,
+  .anchor--artist {
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
   }
 }
 

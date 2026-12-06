@@ -24,6 +24,8 @@ const SPECS: AnchorSpec[] = [
 /** On a narrow screen the name fills the width: the statement goes under it. */
 const NARROW: Partial<Record<TitleAnchorKey, AnchorSpec['point']>> = {
   statement: ([, b]) => [b.left + 0.2, b.bottom - 0.5],
+  // Lower, beside the end of the statement rather than across it.
+  scroll: ([, b]) => [b.right - 1.3, b.bottom - 2.4],
 };
 const NARROW_WIDTH = 720;
 

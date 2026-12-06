@@ -7,9 +7,9 @@ import { ChapterMark } from '../parts/ChapterMark';
 export function ContactSection() {
   const t = useT();
   const links = [
-    { label: 'GitHub', href: CONTACT.github, value: 'github.com/estebanbaigts' },
-    { label: 'LinkedIn', href: CONTACT.linkedin, value: CONTACT.linkedin.replace(/^https?:\/\/(www\.)?/, '') },
     { label: 'Email', href: CONTACT.email && `mailto:${CONTACT.email}`, value: CONTACT.email },
+    { label: 'LinkedIn', href: CONTACT.linkedin, value: CONTACT.linkedin.replace(/^https?:\/\/(www\.)?/, '') },
+    { label: 'GitHub', href: CONTACT.github, value: 'github.com/estebanbaigts' },
   ].filter((l) => l.href);
 
   return (
@@ -23,10 +23,26 @@ export function ContactSection() {
             </span>
           ))}
         </h2>
+        <div className="contact__invite" data-reveal>
+          <p>
+            {t({
+              fr: 'Une mission en développement créatif, en IA ou en développement logiciel, un site internet sur mesure, une collaboration avec une agence ou un studio : parlons de votre projet.',
+              en: 'A creative development, AI or software engineering mission, a tailor-made website, a collaboration with an agency or a studio: let’s talk about your project.',
+            })}
+          </p>
+          {CONTACT.email && (
+            <a className="contact__write" href={`mailto:${CONTACT.email}`}>
+              {t({ fr: 'Écrire un email', en: 'Send an email' })}
+              <span className="link__arrow" aria-hidden>
+                ↗
+              </span>
+            </a>
+          )}
+        </div>
         <div className="contact__sign" data-reveal>
           <p className="contact__name">
             Esteban Baigts
-            <span>{t({ fr: 'Ingénieur IA & designer web.', en: 'AI engineer & web designer.' })}</span>
+            <span>{t({ fr: 'Creative technologist & développeur IA, fondateur d’Elixyre.', en: 'Creative technologist & AI developer, founder of Elixyre.' })}</span>
           </p>
           <ul className="contact__links">
             {links.map((l) => (

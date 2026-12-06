@@ -22,13 +22,16 @@ export function AboutSection() {
 
       <div className="about__domains" data-station="about-domains">
         <h3 className="eyebrow" data-reveal>
-          {t({ fr: 'Domaines', en: 'Fields' })}
+          {t({ fr: 'Trois pratiques', en: 'Three practices' })}
         </h3>
         <ol className="domains">
           {ABOUT.domains.map((d, i) => (
             <li key={d.name.en} className="domain" data-reveal style={{ ['--i' as string]: i }}>
               <span className="domain__name">{t(d.name)}</span>
-              <span className="domain__note">{t(d.note)}</span>
+              <span className="domain__note">
+                {t(d.note)}
+                <span className="domain__proof">{d.proof}</span>
+              </span>
             </li>
           ))}
         </ol>

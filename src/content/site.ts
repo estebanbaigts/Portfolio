@@ -7,23 +7,31 @@ import { EXPERIMENTS, PRODUCTS, type ProjectMedia } from './projects';
 
 export const ABOUT = {
   lead: {
-    fr: 'Ingénieur IA, je conçois des agents et des automatisations reliés aux outils métier, et les applications web qui les portent. À côté, je fais du web design.',
-    en: 'An AI engineer, I build agents and automations wired into business tools, and the web applications that carry them. On the side, I do web design.',
+    fr: 'Je travaille à la rencontre du développement créatif, de l’ingénierie logicielle et de l’intelligence artificielle.',
+    en: 'I work where creative development, software engineering and artificial intelligence meet.',
   } satisfies Localized,
   body: {
-    fr: 'Fondateur d’Elixyre, une agence d’automatisation et d’agents IA pour PME. Je travaille avec les API Claude et OpenAI, Make, n8n et UiPath, et je développe en Python, TypeScript et React. Les scènes WebGL, les shaders et les sites de ce portfolio sont l’autre moitié du travail. Chaque projet ci-dessous est public, avec son code.',
-    en: 'Founder of Elixyre, an automation and AI agent agency for small businesses. I work with the Claude and OpenAI APIs, Make, n8n and UiPath, and I build in Python, TypeScript and React. The WebGL scenes, shaders and sites in this portfolio are the other half of the work. Every project below is public, with its code.',
+    fr: 'Je conçois des expériences web immersives et interactives, je développe des applications et des produits logiciels, et je construis des agents IA et des automatisations reliés aux outils métier. Fondateur d’Elixyre, j’accompagne aussi les entreprises dans la conception et le développement de solutions numériques sur mesure. Chaque projet est une occasion d’explorer une idée, de résoudre un problème ou de repousser ce que le web sait faire.',
+    en: 'I design immersive, interactive web experiences, build applications and software products, and make AI agents and automations wired into business tools. As the founder of Elixyre, I also help companies design and build tailor-made digital solutions. Every project is a chance to explore an idea, solve a problem or push what the web can do.',
   } satisfies Localized,
+  /** The three practices, each with the work that proves it. */
   domains: [
-    { name: { fr: 'IA & agents', en: 'AI & Agent Engineering' }, note: { fr: 'Agents reliés à l’API Claude', en: 'Agents on the Claude API' } },
-    { name: { fr: 'Automatisation', en: 'Automation' }, note: { fr: 'Make, n8n, UiPath certifié', en: 'Make, n8n, UiPath certified' } },
-    { name: { fr: 'Développement front-end', en: 'Frontend Development' }, note: { fr: 'React, TypeScript, Vite', en: 'React, TypeScript, Vite' } },
-    { name: { fr: 'Produits numériques', en: 'Digital Product Development' }, note: { fr: 'De l’idée à la release', en: 'From idea to release' } },
-    { name: { fr: 'Développement créatif', en: 'Creative Development' }, note: { fr: 'Le code comme matière', en: 'Code as a material' } },
-    { name: { fr: 'Three.js & WebGL', en: 'Three.js & WebGL' }, note: { fr: 'Scènes temps réel, GLSL', en: 'Real-time scenes, GLSL' } },
-    { name: { fr: 'GSAP & animations', en: 'GSAP & animations' }, note: { fr: 'Timelines liées au scroll', en: 'Scroll-bound timelines' } },
-    { name: { fr: 'UI/UX & web design', en: 'UI/UX & Web design' }, note: { fr: 'Mise en page, typographie, rythme', en: 'Layout, type, rhythm' } },
-  ] as { name: Localized; note: Localized }[],
+    {
+      name: { fr: 'Développement créatif', en: 'Creative Development' },
+      note: { fr: 'Expériences immersives, 3D temps réel, shaders, animation', en: 'Immersive experiences, real-time 3D, shaders, motion' },
+      proof: 'OCEAN · Summit · Void · Automata · Ilan Varo',
+    },
+    {
+      name: { fr: 'IA & ingénierie logicielle', en: 'AI & Software Engineering' },
+      note: { fr: 'Agents IA, applications web et natives, architecture', en: 'AI agents, web and native apps, architecture' },
+      proof: 'Yumi · Poterne · Elixyre · Groupe SOS',
+    },
+    {
+      name: { fr: 'Création de produits numériques', en: 'Digital Product Creation' },
+      note: { fr: 'Produits, interfaces et sites sur mesure', en: 'Products, interfaces and tailor-made websites' },
+      proof: 'Yumi · Poterne · Luxmeter · Elixyre',
+    },
+  ] as { name: Localized; note: Localized; proof: string }[],
   /** From the CV. */
   experience: [
     {
@@ -31,8 +39,8 @@ export const ABOUT = {
       place: 'Elixyre',
       when: { fr: '2025 à aujourd’hui', en: '2025 to now' },
       text: {
-        fr: 'Agents IA sur l’API Claude et pipelines Make et n8n pour PME. Un audit automatisé de prospects : analyse du site, qualification, rapport PDF envoyé par email, en 1 h au lieu de 4.',
-        en: 'AI agents on the Claude API and Make and n8n pipelines for small businesses. An automated prospect audit: site analysis, qualification, a PDF report sent by email, in 1 hour instead of 4.',
+        fr: 'Agents IA sur l’API Claude, automatisations Make et n8n, solutions et sites internet sur mesure pour les PME. Un audit automatisé de prospects : analyse du site, qualification, rapport PDF envoyé par email. Une heure au lieu de quatre, 20 entreprises auditées.',
+        en: 'AI agents on the Claude API, Make and n8n automations, tailor-made solutions and websites for small businesses. An automated prospect audit: site analysis, qualification, a PDF report sent by email. One hour instead of four, 20 companies audited.',
       },
     },
     {
@@ -40,8 +48,8 @@ export const ABOUT = {
       place: 'Morning',
       when: { fr: '3 mois, 2026', en: '3 months, 2026' },
       text: {
-        fr: 'Calcul des commissions des brokers et demandes d’achat automatisés de bout en bout, par API entre Attio, Spendesk, Pivot et la data platform. Plus de 1 000 commissions traitées.',
-        en: 'Broker commissions and purchase requests automated end to end, through APIs between Attio, Spendesk, Pivot and the data platform. Over 1,000 commissions processed.',
+        fr: 'Calcul des commissions des brokers automatisé de bout en bout et demandes d’achat générées automatiquement, par API entre Attio, Spendesk, Pivot et la plateforme de données interne. Plus de 1 000 commissions traitées, et 5 h gagnées par semaine sur les emails personnalisés envoyés aux brokers.',
+        en: 'Broker commission calculation automated end to end and purchase requests generated automatically, through APIs between Attio, Spendesk, Pivot and the internal data platform. Over 1,000 commissions processed, and 5 hours saved each week on the personalised emails sent to brokers.',
       },
     },
     {
@@ -49,8 +57,8 @@ export const ABOUT = {
       place: 'Groupe SOS',
       when: { fr: '2025 à 2026', en: '2025 to 2026' },
       text: {
-        fr: 'Chatbots sur modèles de langage pour 450 utilisateurs, workflows d’automatisation, intégration d’API IA, en équipe Agile.',
-        en: 'Language-model chatbots for 450 users, automation workflows, AI API integration, in an Agile team.',
+        fr: 'Chatbots sur modèles de langage pour 450 utilisateurs, workflows métier et orchestration de processus, intégration d’API IA et de services tiers, en équipe Agile.',
+        en: 'Language-model chatbots for 450 users, business workflows and process orchestration, AI and third-party API integration, in an Agile team.',
       },
     },
     {
@@ -72,7 +80,7 @@ export const ABOUT = {
       },
     },
   ] as { role: Localized; place: string; when: Localized; text: Localized }[],
-  education: { fr: 'MSc Fintech et stratégies financières, Epitech, 2020 à 2025 · Certification UiPath RPA, 2026', en: 'MSc Fintech and financial strategy, Epitech, 2020 to 2025 · UiPath RPA certification, 2026' } satisfies Localized,
+  education: { fr: 'Certification UiPath RPA, juin 2026 · MSc Fintech et stratégies financières, Epitech, 2020 à 2025', en: 'UiPath RPA certification, June 2026 · MSc Fintech and financial strategy, Epitech, 2020 to 2025' } satisfies Localized,
 };
 
 /* ------------------------------------------------------------------------ */
@@ -152,7 +160,15 @@ const item = (name: string, work: string[] = [], ...aliases: string[]) => ({ nam
 
 export const EXPERTISE: ExpertiseGroup[] = [
   {
-    title: { fr: 'IA & agents', en: 'AI & agents' },
+    title: { fr: 'Développement créatif', en: 'Creative Development' },
+    text: {
+      fr: 'Des scènes WebGL et des shaders écrits à la main, une timeline maîtresse par expérience, la résolution ajustée au fps mesuré.',
+      en: 'WebGL scenes and hand-written shaders, one master timeline per experience, resolution tuned to the measured fps.',
+    },
+    items: [item('Three.js'), item('React Three Fiber'), item('WebGL & GLSL', [], 'GLSL'), item('GSAP & ScrollTrigger', [], 'GSAP'), item('Canvas 2D')],
+  },
+  {
+    title: { fr: 'IA & systèmes intelligents', en: 'AI & Intelligent Systems' },
     text: {
       fr: 'Des agents qui planifient, demandent la permission, exécutent puis vérifient, et des chatbots sur modèles de langage en production.',
       en: 'Agents that plan, ask for permission, run, then verify, and language-model chatbots in production.',
@@ -161,58 +177,38 @@ export const EXPERTISE: ExpertiseGroup[] = [
       item('API Claude', ['Yumi', 'Elixyre']),
       item('API OpenAI', ['Yumi']),
       item('LLM & chatbots', ['Groupe SOS']),
-      item('Prompt engineering', ['Elixyre', 'Groupe SOS']),
+      item('Agents & orchestration', ['Yumi', 'Elixyre']),
       item('Ollama, Gemini', ['Yumi']),
+      item('Prompt engineering', ['Elixyre', 'Groupe SOS']),
     ],
   },
   {
-    title: { fr: 'Automatisation', en: 'Automation' },
-    text: { fr: 'Des workflows reliés aux outils métier, de la collecte des données à l’envoi des résultats.', en: 'Workflows wired into business tools, from collecting the data to sending the results.' },
+    title: { fr: 'Ingénierie logicielle', en: 'Software Engineering' },
+    text: { fr: 'Des applications typées, du navigateur au natif, et des architectures qui disent ce qu’elles font.', en: 'Typed applications, from the browser to native, and architectures that say what they do.' },
+    items: [
+      item('TypeScript'),
+      item('JavaScript'),
+      item('Python', ['Groupe SOS', 'Masae']),
+      item('React', ['Masae']),
+      item('Node.js', ['Masae'], 'esbuild'),
+      item('Swift 6, SwiftUI', [], 'Swift 6', 'SwiftUI'),
+      item('Extensions Chrome', [], 'Chrome Extension MV3'),
+      item('OpenCV', ['Omind']),
+    ],
+  },
+  {
+    title: { fr: 'Automatisation & infrastructure', en: 'Automation & Infrastructure' },
+    text: { fr: 'Des workflows reliés aux outils métier, des déploiements et des tests automatisés.', en: 'Workflows wired into business tools, automated deployments and tests.' },
     items: [
       item('Make', ['Elixyre', 'Groupe SOS']),
       item('n8n', ['Elixyre']),
       item('UiPath', ['Certification 2026']),
-      item('Airtable', ['Elixyre']),
-      item('Zapier, Power Automate', ['CV']),
-    ],
-  },
-  {
-    title: { fr: 'Intégrations API', en: 'API integrations' },
-    text: { fr: 'Des systèmes qui se parlent : CRM, achats, données, documents, emails.', en: 'Systems that talk to each other: CRM, procurement, data, documents, e-mail.' },
-    items: [
-      item('Attio, Spendesk, Pivot', ['Morning']),
-      item('Firecrawl, Carbone.io, Resend', ['Elixyre']),
-      item('Notion, GitHub', ['Yumi']),
-      item('Open-Meteo', ['Summit']),
-    ],
-  },
-  {
-    title: { fr: 'Développement', en: 'Development' },
-    text: { fr: 'Des applications typées, du back-end au natif.', en: 'Typed applications, from the back end to native.' },
-    items: [
-      item('Python (FastAPI, Django)', ['Groupe SOS', 'Masae'], 'Python'),
-      item('TypeScript'),
-      item('JavaScript'),
-      item('React', ['Masae']),
-      item('Node.js', ['Masae'], 'esbuild'),
-      item('Swift, SwiftUI', [], 'Swift 6', 'SwiftUI'),
-      item('OpenCV', ['Omind']),
-      item('Rust, SQL, C', ['CV']),
-    ],
-  },
-  {
-    title: { fr: 'Temps réel & 3D', en: 'Real time & 3D' },
-    text: { fr: 'Scènes WebGL, shaders écrits à la main, une timeline maîtresse par expérience.', en: 'WebGL scenes, hand-written shaders, one master timeline per experience.' },
-    items: [item('Three.js'), item('React Three Fiber'), item('GLSL'), item('GSAP & ScrollTrigger', [], 'GSAP'), item('Canvas 2D')],
-  },
-  {
-    title: { fr: 'Infrastructure & qualité', en: 'Infrastructure & quality' },
-    text: { fr: 'Déployer, tester, automatiser les releases.', en: 'Deploying, testing, automating releases.' },
-    items: [
+      item('API : Attio, Spendesk, Pivot', ['Morning']),
+      item('Airtable, Firecrawl, Carbone.io', ['Elixyre']),
       item('Cloudflare Workers, R2', ['Elixyre']),
       item('AWS, Docker', ['CV']),
-      item('GitHub Actions', []),
-      item('Vitest, Playwright', [], 'Vitest', 'Playwright'),
+      item('GitHub Actions'),
+      item('Vitest, Playwright, Swift Testing', [], 'Vitest', 'Playwright', 'Swift Testing'),
     ],
   },
 ];

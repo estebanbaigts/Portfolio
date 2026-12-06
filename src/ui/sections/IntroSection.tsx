@@ -21,23 +21,27 @@ export function IntroSection() {
           <p className="anchor anchor--role" ref={registerAnchor('role')}>
             <span className="anchor__body">
               <span data-opening="signature">
-              {t({ fr: 'Ingénieur IA', en: 'AI Engineer' })}
+              {t({ fr: 'Creative technologist', en: 'Creative technologist' })}
               </span>
             </span>
           </p>
           <p className="anchor anchor--artist" ref={registerAnchor('artist')}>
             <span className="anchor__body">
               <span data-opening="signature">
-              {t({ fr: 'Designer web', en: 'Web Designer' })}
+              {t({ fr: '& Développeur IA', en: '& AI developer' })}
               </span>
             </span>
           </p>
           <p className="anchor anchor--statement" ref={registerAnchor('statement')}>
             <span className="anchor__body">
               <span data-opening="signature">
-              {t({ fr: 'Je construis des expériences', en: 'Building digital' })}
+              {t({ fr: 'Je conçois et développe', en: 'I design and build' })}
               <br />
-              <em>{t({ fr: 'numériques.', en: 'experiences.' })}</em>
+              {t({ fr: 'des expériences immersives,', en: 'immersive experiences,' })}
+              <br />
+              {t({ fr: 'des produits logiciels', en: 'software products' })}
+              <br />
+              <em>{t({ fr: 'et des systèmes intelligents.', en: 'and intelligent systems.' })}</em>
               </span>
             </span>
           </p>

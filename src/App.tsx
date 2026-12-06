@@ -17,12 +17,18 @@ import { IntroSection } from './ui/sections/IntroSection';
 import { ProductsSection } from './ui/sections/ProductsSection';
 import { WebDesignSection } from './ui/sections/WebDesignSection';
 
+const DESCRIPTION = {
+  fr: 'Esteban Baigts, creative technologist et développeur IA. Expériences web immersives en WebGL, produits logiciels, agents IA et automatisations. Fondateur d’Elixyre.',
+  en: 'Esteban Baigts, creative technologist and AI developer. Immersive WebGL experiences, software products, AI agents and automations. Founder of Elixyre.',
+};
+
 export function App() {
   const { webgl, quality, reducedMotion, phase, locale, markLoaded, setPhase } = useApp();
   const [Scene, setScene] = useState<ComponentType | null>(null);
 
   useEffect(() => {
     document.documentElement.lang = locale;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', DESCRIPTION[locale]);
   }, [locale]);
 
   // About and contact fly over pale skies: fixed controls switch to ink.
