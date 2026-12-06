@@ -28,3 +28,23 @@ the site's content. Every fact comes from the repository's README, code or docs.
   Removed from the site, their Pages returned 404.
 - **Visuels** : uniquement des captures réelles des sites et des dépôts. /
   Only real captures of the sites and repositories.
+
+## Expériences : sources / Experiments: sources
+
+Les fiches des expériences (idée, expérience, défis techniques, choix de
+conception) sont tirées des README et de `docs/` de chaque dépôt : OCEAN
+(`README.md`, `docs/DIRECTION.md`, `docs/ARCHITECTURE.md`), Summit, Void et
+Automata (`README.md`). Les modèles de baleines d'OCEAN sont sous licence
+Creative Commons (Sketchfab), retravaillés : le site ne dit pas qu'ils sont
+modélisés à la main. / The experiment sheets come from each repository's
+README and docs. OCEAN's whale models are Creative Commons assets, reworked:
+the site does not claim they were modelled by hand.
+
+## Parcours : sources et points à confirmer / Experience: sources and open points
+
+Source : le CV (PDF). Ajouts confirmés par le CV : 5 h gagnées par semaine
+chez Morning, 20 entreprises auditées chez Elixyre, certification UiPath de
+juin 2026. Points en attente de validation (écarts avec LinkedIn) : début
+d'Elixyre (2025 sur le CV, novembre 2024 sur LinkedIn), durée de la mission
+Morning (3 mois sur le CV, mai à octobre 2026 sur LinkedIn), intitulé et dates
+de la formation. Le site garde la version du CV en attendant.
