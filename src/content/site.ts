@@ -53,7 +53,7 @@ export const ABOUT = {
       },
     },
     {
-      role: { fr: 'Ingénieur développement', en: 'Development engineer' },
+      role: { fr: 'Ingénieur développement, CDD', en: 'Development engineer, fixed-term contract' },
       place: 'Groupe SOS',
       when: { fr: '2025 à 2026', en: '2025 to 2026' },
       text: {

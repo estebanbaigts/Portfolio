@@ -40,11 +40,11 @@ modélisés à la main. / The experiment sheets come from each repository's
 README and docs. OCEAN's whale models are Creative Commons assets, reworked:
 the site does not claim they were modelled by hand.
 
-## Parcours : sources et points à confirmer / Experience: sources and open points
+## Parcours : sources / Experience: sources
 
 Source : le CV (PDF). Ajouts confirmés par le CV : 5 h gagnées par semaine
 chez Morning, 20 entreprises auditées chez Elixyre, certification UiPath de
-juin 2026. Points en attente de validation (écarts avec LinkedIn) : début
-d'Elixyre (2025 sur le CV, novembre 2024 sur LinkedIn), durée de la mission
-Morning (3 mois sur le CV, mai à octobre 2026 sur LinkedIn), intitulé et dates
-de la formation. Le site garde la version du CV en attendant.
+juin 2026. Dates confirmées par Esteban le 6 décembre 2026 : celles du CV sont les
+bonnes (Elixyre depuis 2025, Morning 3 mois en 2026, formation telle
+quelle). Groupe SOS : un CDD. / Dates confirmed by Esteban: the CV is right.
+Groupe SOS was a fixed-term contract.
