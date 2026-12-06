@@ -18,17 +18,42 @@ export function centreTime(chapter: HTMLElement, el: HTMLElement) {
 /** On a phone a project panel is pinned low on the screen while its world is shown (see sections.css). */
 export const pinsPanels = () => window.matchMedia('(max-width: 760px)').matches;
 
+/** Space left under a pinned panel, in vh. */
+const PIN_GAP = 7;
+
 /**
- * When a pinned panel settles and when it starts to leave, in the chapter's
- * timeline (vh). It rises with the top of its block's content, holds at `bottom` from
- * the foot of the screen, then leaves with the bottom of its block.
+ * Height of the screen with the browser's toolbars shown. Mobile browsers
+ * fold their toolbars while scrolling, which moves the bottom of the screen;
+ * a panel pinned from the top at this height stays put, and stays in view.
  */
-function pinTimes(chapter: HTMLElement, block: HTMLElement, panel: HTMLElement) {
+function smallViewport() {
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;top:0;height:100svh;width:0;visibility:hidden;pointer-events:none';
+  document.body.appendChild(probe);
+  const h = probe.offsetHeight;
+  probe.remove();
+  return h > 0 ? Math.min(h, window.innerHeight) : window.innerHeight;
+}
+
+/**
+ * Pins a panel low on the screen and returns when it settles and when it
+ * starts to leave, in the chapter's timeline (vh). The panel is held from
+ * the top of the screen, which does not move when toolbars fold, so the
+ * scroll positions match the camera exactly. It rises with the top of its
+ * block's content, holds, then leaves with the bottom of its block.
+ */
+function pinPanel(chapter: HTMLElement, block: HTMLElement, panel: HTMLElement) {
   const vh = window.innerHeight / 100;
-  const top = (block.getBoundingClientRect().top - chapter.getBoundingClientRect().top + parseFloat(getComputedStyle(block).paddingTop)) / vh;
-  const gap = parseFloat(getComputedStyle(panel).bottom) / vh || 0;
-  const height = panel.offsetHeight / vh;
-  return { settle: top - (100 - gap - height), leave: top + block.offsetHeight / vh - 100 };
+  const pinTop = Math.max(0, smallViewport() - PIN_GAP * vh - panel.offsetHeight);
+  panel.style.setProperty('--pin-top', `${pinTop}px`);
+  const style = getComputedStyle(block);
+  const blockTop = block.getBoundingClientRect().top - chapter.getBoundingClientRect().top;
+  const contentTop = blockTop + parseFloat(style.paddingTop);
+  const contentBottom = blockTop + block.offsetHeight - parseFloat(style.paddingBottom);
+  return {
+    settle: (contentTop - pinTop) / vh,
+    leave: (contentBottom - panel.offsetHeight - pinTop) / vh,
+  };
 }
 
 /**
@@ -46,7 +71,7 @@ export function travel(tl: gsap.core.Timeline, chapter: HTMLElement, stops: Stop
     if (pinned && stop.el.classList.contains('project')) {
       // The flight to this world fills exactly the time its panel takes to
       // rise into place, and the camera holds while the panel is pinned.
-      const { settle, leave } = pinTimes(chapter, stop.el, panel);
+      const { settle, leave } = pinPanel(chapter, stop.el, panel);
       arrive = Math.max(t + 1, settle);
       end = Math.max(arrive + 1, leave);
     } else {

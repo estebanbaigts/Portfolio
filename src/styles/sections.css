@@ -1341,13 +1341,20 @@ html[data-tone='dark'] .rail {
 @media (max-width: 760px) {
   /* The world takes the screen; the panel sits low, head and summary only. */
   /* The panel is pinned low while its world is shown: it rises with its
-     block, holds, then leaves with it (the camera timing reads these). */
+     block, holds, then leaves with it. It is held from the top of the
+     screen (--pin-top, set with the camera timing in travel.ts) so that
+     folding toolbars do not move it. */
   .project {
-    min-height: calc(160 * var(--vh));
-    align-items: flex-end;
+    min-height: calc(176 * var(--vh));
+    align-items: flex-start;
     /* The previous panel is gone by the time this one settles. */
-    padding-top: calc(40 * var(--vh));
-    padding-bottom: calc(7 * var(--vh));
+    padding-top: calc(56 * var(--vh));
+    padding-bottom: 0;
+  }
+
+  .project .project__panel {
+    position: sticky;
+    top: var(--pin-top, calc(50 * var(--vh)));
   }
 
   .project .project__panel {

@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import { precompile } from '../precompile';
 import type { Group } from 'three';
 import { WORLD, SCENE_RANGE, type Place } from '../../config/world';
+import { rig } from '../../state/rig';
 
 /** Distance at which a scene is built (geometry, textures), well before it shows. */
 const MOUNT_RANGE = 170;
@@ -31,7 +32,9 @@ export function Scene({ place, children, ahead = 6 }: { place: Place; children: 
         precompile(gl, group.current, camera, scene);
       }
     }
-    if (group.current) group.current.visible = dz > -ahead && dz < SCENE_RANGE;
+    // The far limit is read from the station, not the camera: on a tall
+    // phone the camera pulls back well beyond it to fit the object in.
+    if (group.current) group.current.visible = dz > -ahead && rig.cam.z - p.z < SCENE_RANGE;
   });
 
   return (

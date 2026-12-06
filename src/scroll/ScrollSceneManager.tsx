@@ -29,6 +29,8 @@ function restoreRig() {
 export function ScrollSceneManager() {
   const reducedMotion = useApp((s) => s.reducedMotion);
   const setChapter = useApp((s) => s.setChapter);
+  // Another language changes the height of the panels a phone pins.
+  const locale = useApp((s) => s.locale);
 
   useLayoutEffect(() => {
     let ctx: gsap.Context | null = null;
@@ -83,9 +85,18 @@ export function ScrollSceneManager() {
 
     // Fonts, images or a language switch change the page height: the
     // chapters move, so the master timeline is rebuilt at the new offsets.
+    // A phone also pins its project panels from their height (travel.ts).
     let height = document.body.scrollHeight;
-    const observer = new ResizeObserver(() => {
-      if (Math.abs(document.body.scrollHeight - height) < 2) return;
+    const panels = new Map<Element, number>();
+    const observer = new ResizeObserver((entries) => {
+      let changed = Math.abs(document.body.scrollHeight - height) >= 2;
+      for (const entry of entries) {
+        if (entry.target === document.body) continue;
+        const h = (entry.target as HTMLElement).offsetHeight;
+        if (Math.abs(h - (panels.get(entry.target) ?? h)) >= 2) changed = true;
+        panels.set(entry.target, h);
+      }
+      if (!changed) return;
       height = document.body.scrollHeight;
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
@@ -94,6 +105,10 @@ export function ScrollSceneManager() {
       }, 150);
     });
     observer.observe(document.body);
+    document.querySelectorAll('.project__panel').forEach((el) => {
+      panels.set(el, (el as HTMLElement).offsetHeight);
+      observer.observe(el);
+    });
 
     return () => {
       observer.disconnect();
@@ -101,7 +116,7 @@ export function ScrollSceneManager() {
       window.clearTimeout(timer);
       ctx?.revert();
     };
-  }, [reducedMotion, setChapter]);
+  }, [reducedMotion, setChapter, locale]);
 
   return null;
 }
